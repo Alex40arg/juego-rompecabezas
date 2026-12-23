@@ -1,4 +1,4 @@
-/* Version: v0.1 Alpha */
+/* Version: v0.1.1 Alpha */
 * { box-sizing: border-box; }
 
 body {
@@ -173,10 +173,10 @@ h2 { margin: 2.9cqh 0 1.8cqh; font-size: min(9cqw, 3.4cqh); }
   --metal: linear-gradient(#465261, #d8e0e6 25%, #89949e 48%, #3e4650 78%, #87919a);
   flex: 1;
   min-height: 0;
-  margin-inline: 4%;
-  padding: 1cqh 5%;
+  margin-inline: 1%;
+  padding: .7cqh 4.5%;
   display: grid;
-  grid-template-rows: 3cqh minmax(0, 1fr) 3cqh;
+  grid-template-rows: minmax(0, 1fr);
   background: #101824;
   border-radius: 1.6cqh;
   box-shadow: 0 0 0 2px #42536a, inset 0 0 10px #070b10;
@@ -194,39 +194,81 @@ h2 { margin: 2.9cqh 0 1.8cqh; font-size: min(9cqw, 3.4cqh); }
 
 .cinta::after { left: auto; right: 1.6%; }
 .rodillo {
-  position: relative;
-  border-radius: .55cqh;
-  background: linear-gradient(#30343c, #727985 32%, #454950 62%, #20232b);
+  position: absolute;
+  inset: 1.25cqh 1% auto;
+  height: 2.4cqh;
+  background: var(--metal);
   box-shadow: 0 2px 5px #0009;
 }
+
+.rodillo:last-child { top: auto; bottom: 1.25cqh; }
 
 .rodillo::before, .rodillo::after {
   content: "";
   position: absolute;
-  width: 6%;
-  height: 115%;
-  left: -10%;
-  top: -7%;
+  width: 4.6%;
+  height: 145%;
+  left: -2%;
+  top: -22%;
   border-radius: 25%;
   background: radial-gradient(circle, #202832 15%, #85919b 19%, transparent 28%), var(--metal);
   box-shadow: 0 2px 4px #000a;
 }
 
-.rodillo::after { left: auto; right: -10%; }
+.rodillo::after { left: auto; right: -2%; }
+
+.banda {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.3cqh;
+  background: linear-gradient(#12141b, #727986 3%, #363b44 7% 93%, #505560 96%, #101218);
+  z-index: 1;
+}
+
+.ventana {
+  container-type: size;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  mask-image: linear-gradient(transparent, black 8% 92%, transparent);
+  cursor: grab;
+  user-select: none;
+}
+
+/* Reflejos fijos sobre los extremos curvos de la banda. */
+.banda::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(#0009, #fff3 3%, transparent 8% 92%, #fff1 95%, #000b);
+  box-shadow: inset 0 0 6px #000a;
+}
 
 .piezas {
+  --columnas: 3; /* Cantidad de piezas por fila. */
+  --tamano-pieza: 100%; /* Porcentaje de la celda, hasta el 100% sin solaparse. */
+  --fila: 22cqh; /* Altura de cada fila respecto de la ventana de la banda. */
   display: grid;
-  grid-template: repeat(8, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
-  background: linear-gradient(#20232b, #4b4e57 4%, #393c46 15%, #32353d 94%, #191c23) 0 0 / 100% 12.5%;
-  box-shadow: inset 0 0 8px #0008;
-  padding-inline: 2%;
+  grid-template-columns: repeat(var(--columnas), minmax(0, 1fr));
+  grid-auto-rows: var(--fila);
+  place-items: center;
+  padding-block: 6cqh;
+  background:
+    repeating-linear-gradient(90deg, #ffffff06 0 1px, transparent 1px 4px),
+    linear-gradient(#161920, #565b66 3%, #3e424c 9%, #323640 96%, #1d2028) 0 6cqh / 100% var(--fila);
 }
 
 .piezas svg {
   min-width: 0;
   min-height: 0;
-  padding: .18cqh;
+  width: min(100%, var(--tamano-pieza));
+  height: min(100%, var(--tamano-pieza));
+  pointer-events: none;
   stroke: #fff9;
   stroke-width: 2.5;
   filter: drop-shadow(0 5px 3px #000b);
 }
+
+.piezas use { pointer-events: visiblePainted; cursor: default; }
+.ventana.arrastrando, .ventana.arrastrando use { cursor: grabbing; }

@@ -1,4 +1,4 @@
-<!-- Version: v0.1 Alpha -->
+<!-- Version: v0.1.1 Alpha -->
 <!doctype html>
 <html lang="es">
 <head>
@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rompecabezas</title>
   <link rel="stylesheet" href="css/estilos.css">
+  <script defer src="js/cinta.js"></script>
   <script defer src="js/maqueta.js"></script>
 </head>
 <body>
@@ -159,33 +160,37 @@
         <button disabled aria-pressed="true">Todas</button>
         <button disabled aria-pressed="false">Bordes y esquinas</button>
       </div>
-      <div class="cinta" role="img" aria-label="24 piezas sueltas">
+      <div class="cinta" role="group" aria-label="24 piezas sueltas. Usá la rueda o arrastrá la banda entre las piezas.">
         <div class="rodillo"></div>
-        <div class="piezas" aria-hidden="true">
-          <svg viewBox="374 -26 152 152"><use href="#p4"/></svg>
-          <svg viewBox="374 174 152 152"><use href="#p16"/></svg>
-          <svg viewBox="274 374 152 152"><use href="#p27"/></svg>
-          <svg viewBox="474 74 152 152"><use href="#p11"/></svg>
-          <svg viewBox="274 274 152 152"><use href="#p21"/></svg>
-          <svg viewBox="474 -26 152 152"><use href="#p5"/></svg>
-          <svg viewBox="174 174 152 152"><use href="#p14"/></svg>
-          <svg viewBox="174 474 152 152"><use href="#p32"/></svg>
-          <svg viewBox="474 374 152 152"><use href="#p29"/></svg>
-          <svg viewBox="274 74 152 152"><use href="#p9"/></svg>
-          <svg viewBox="474 274 152 152"><use href="#p23"/></svg>
-          <svg viewBox="274 174 152 152"><use href="#p15"/></svg>
-          <svg viewBox="74 474 152 152"><use href="#p31"/></svg>
-          <svg viewBox="374 74 152 152"><use href="#p10"/></svg>
-          <svg viewBox="174 374 152 152"><use href="#p26"/></svg>
-          <svg viewBox="74 274 152 152"><use href="#p19"/></svg>
-          <svg viewBox="474 174 152 152"><use href="#p17"/></svg>
-          <svg viewBox="474 474 152 152"><use href="#p35"/></svg>
-          <svg viewBox="174 274 152 152"><use href="#p20"/></svg>
-          <svg viewBox="374 374 152 152"><use href="#p28"/></svg>
-          <svg viewBox="74 374 152 152"><use href="#p25"/></svg>
-          <svg viewBox="374 274 152 152"><use href="#p22"/></svg>
-          <svg viewBox="274 474 152 152"><use href="#p33"/></svg>
-          <svg viewBox="374 474 152 152"><use href="#p34"/></svg>
+        <div class="banda">
+          <div class="ventana">
+            <div class="piezas" aria-hidden="true">
+              <svg data-pieza viewBox="374 -26 152 152"><use href="#p4"/></svg>
+              <svg data-pieza viewBox="374 174 152 152"><use href="#p16"/></svg>
+              <svg data-pieza viewBox="274 374 152 152"><use href="#p27"/></svg>
+              <svg data-pieza viewBox="474 74 152 152"><use href="#p11"/></svg>
+              <svg data-pieza viewBox="274 274 152 152"><use href="#p21"/></svg>
+              <svg data-pieza viewBox="474 -26 152 152"><use href="#p5"/></svg>
+              <svg data-pieza viewBox="174 174 152 152"><use href="#p14"/></svg>
+              <svg data-pieza viewBox="174 474 152 152"><use href="#p32"/></svg>
+              <svg data-pieza viewBox="474 374 152 152"><use href="#p29"/></svg>
+              <svg data-pieza viewBox="274 74 152 152"><use href="#p9"/></svg>
+              <svg data-pieza viewBox="474 274 152 152"><use href="#p23"/></svg>
+              <svg data-pieza viewBox="274 174 152 152"><use href="#p15"/></svg>
+              <svg data-pieza viewBox="74 474 152 152"><use href="#p31"/></svg>
+              <svg data-pieza viewBox="374 74 152 152"><use href="#p10"/></svg>
+              <svg data-pieza viewBox="174 374 152 152"><use href="#p26"/></svg>
+              <svg data-pieza viewBox="74 274 152 152"><use href="#p19"/></svg>
+              <svg data-pieza viewBox="474 174 152 152"><use href="#p17"/></svg>
+              <svg data-pieza viewBox="474 474 152 152"><use href="#p35"/></svg>
+              <svg data-pieza viewBox="174 274 152 152"><use href="#p20"/></svg>
+              <svg data-pieza viewBox="374 374 152 152"><use href="#p28"/></svg>
+              <svg data-pieza viewBox="74 374 152 152"><use href="#p25"/></svg>
+              <svg data-pieza viewBox="374 274 152 152"><use href="#p22"/></svg>
+              <svg data-pieza viewBox="274 474 152 152"><use href="#p33"/></svg>
+              <svg data-pieza viewBox="374 474 152 152"><use href="#p34"/></svg>
+            </div>
+          </div>
         </div>
         <div class="rodillo"></div>
       </div>
