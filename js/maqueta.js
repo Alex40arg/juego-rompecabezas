@@ -1,10 +1,10 @@
-// Version: v0.2 Alpha
+// Version: v0.3 Alpha
 const DEMO = {
   imagen: { src: "assets/puzzles/image_001.webp", width: 1024, height: 1024 },
   filas: 6,
   columnas: 6,
   semilla: 20261223,
-  estado: "parcial" // "parcial" o "completo"
+  estado: "libre" // "libre", "parcial" o "completo"
 };
 
 function svg(nombre, atributos) {
@@ -14,6 +14,7 @@ function svg(nombre, atributos) {
 }
 
 function distribuir(piezas, estado, semilla) {
+  if (estado === "libre") return { colocadas: [], sueltas: PuzzleEngine.mezclar(piezas, semilla) };
   if (estado === "completo") return { colocadas: piezas, sueltas: [] };
   // Primera columna y luego diagonales desde la esquina, como en la maqueta 6 × 6.
   const prioridad = p => p.columna === 0 ? -1 : p.fila + p.columna;
@@ -59,8 +60,6 @@ function dibujarCinta({ ancho, alto }, sueltas) {
     pieza.append(svg("use", { href: "#" + id }));
     banda.append(pieza);
   }
-  document.querySelector(".cinta").setAttribute("aria-label",
-    sueltas.length ? `${sueltas.length} piezas sueltas. Usá la rueda o arrastrá la banda entre las piezas.` : "Sin piezas sueltas");
 }
 
 const puzzle = PuzzleEngine.generar(DEMO.imagen, DEMO.filas, DEMO.columnas, DEMO.semilla);
@@ -70,4 +69,5 @@ dibujarCinta(puzzle, sueltas);
 document.querySelector("#recuento").textContent = `${colocadas.length} / ${puzzle.piezas.length}`;
 document.querySelector(".progreso").style.setProperty("--avance", (100 * colocadas.length / puzzle.piezas.length) + "%");
 
-iniciarCinta(document.querySelector(".bandeja"), document.querySelector(".ventana"));
+const cinta = iniciarCinta(document.querySelector(".bandeja"), document.querySelector(".ventana"));
+iniciarArrastre(document.querySelector("main"), cinta);

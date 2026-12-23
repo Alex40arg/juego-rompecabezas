@@ -1,4 +1,4 @@
-// Version: v0.2 Alpha
+// Version: v0.3 Alpha
 const PuzzleEngine = (() => {
   // Estado local de 32 bits. La mezcla de la cinta no consume la secuencia del corte.
   function aleatorio(semilla) {

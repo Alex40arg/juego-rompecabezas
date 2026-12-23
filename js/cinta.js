@@ -1,5 +1,7 @@
-// Version: v0.2 Alpha
+// Version: v0.3 Alpha
 function iniciarCinta(bandeja, ventana) {
+  const lista = ventana.querySelector(".piezas");
+  const cinta = ventana.closest(".cinta");
   let destino = ventana.scrollTop;
   let cuadro = 0;
   let arrastre = null;
@@ -40,7 +42,8 @@ function iniciarCinta(bandeja, ventana) {
   }, { passive: false });
 
   ventana.addEventListener("pointerdown", evento => {
-    if (evento.button !== 0 || arrastre || evento.target.closest("[data-pieza]")) return;
+    if (evento.button !== 0 || arrastre || evento.target.closest("[data-pieza]") ||
+        ventana.closest(".moviendo")) return;
     evento.preventDefault();
     detener();
     ventana.setPointerCapture(evento.pointerId);
@@ -65,4 +68,70 @@ function iniciarCinta(bandeja, ventana) {
   ventana.addEventListener("pointerup", soltar);
   ventana.addEventListener("pointercancel", soltar);
   ventana.addEventListener("lostpointercapture", soltar);
+
+  function describir() {
+    const cantidad = lista.childElementCount;
+    cinta.setAttribute("aria-label", cantidad
+      ? `${cantidad} piezas sueltas. Usá la rueda o arrastrá la banda entre las piezas.`
+      : "Sin piezas sueltas");
+  }
+
+  function medir() {
+    const estilo = getComputedStyle(lista);
+    const columnas = Number(estilo.getPropertyValue("--columnas"));
+    const rect = lista.getBoundingClientRect();
+    const ancho = rect.width / columnas;
+    const alto = parseFloat(estilo.gridAutoRows);
+    const factor = Math.min(1, parseFloat(estilo.getPropertyValue("--tamano-pieza")) / 100);
+    return { columnas, ancho, alto, factor, x: rect.left, y: rect.top + parseFloat(estilo.paddingTop) };
+  }
+
+  function indice(x, y) {
+    const celda = medir();
+    const columna = Math.max(0, Math.min(celda.columnas - 1, Math.floor((x - celda.x) / celda.ancho)));
+    // Una fila apenas visible bajo la máscara no debe ocultar la pieza devuelta.
+    const r = ventana.getBoundingClientRect();
+    const primera = Math.max(0, Math.ceil((r.top - celda.y) / celda.alto - .5));
+    const ultima = Math.floor((r.bottom - celda.y) / celda.alto - .5);
+    const fila = Math.max(primera, Math.min(ultima, Math.floor((y - celda.y) / celda.alto)));
+    return Math.min(lista.childElementCount, fila * celda.columnas + columna);
+  }
+
+  function escala(caja) {
+    const celda = medir();
+    return Math.min(celda.ancho / caja.width, celda.alto / caja.height) * celda.factor;
+  }
+
+  // La lista del DOM conserva el orden. Cada reserva ocupa el lugar de una sola pieza.
+  function reordenar(reserva, posicion) {
+    detener();
+    const antes = new Map(Array.from(lista.children, nodo => [nodo, nodo.getBoundingClientRect()]));
+    const desplazamiento = ventana.scrollTop;
+    reserva.remove();
+    if (posicion !== null) lista.insertBefore(reserva, lista.children[posicion] || null);
+    ventana.scrollTop = desplazamiento;
+    destino = ventana.scrollTop;
+    describir();
+
+    const { ancho } = medir();
+    const piezas = Array.from(lista.querySelectorAll("[data-pieza]"));
+    for (const pieza of piezas) pieza.getAnimations().forEach(a => a.cancel());
+    const despues = new Map(piezas.map(pieza => [pieza, pieza.getBoundingClientRect()]));
+    for (const [pieza, actual] of despues) {
+      const previo = antes.get(pieza);
+      const dx = previo.left - actual.left;
+      const dy = previo.top - actual.top;
+      if (!dx && !dy) continue;
+      const mover = (x, y) => ({ transform: `translate(${x}px, ${y}px)` });
+      // Al cambiar de fila, salir por un borde y entrar por el opuesto sin cruzar la fila.
+      const pasos = Math.abs(dx) > ancho * 1.5
+        ? [mover(dx, dy), { ...mover(dx + Math.sign(dx) * ancho / 2, dy), offset: .5, opacity: 0 },
+           { ...mover(-Math.sign(dx) * ancho / 2, 0), offset: .5, opacity: 0 }, mover(0, 0)]
+        : [mover(dx, dy), mover(0, 0)];
+      pieza.animate(pasos, { duration: 180, easing: "ease-out" });
+    }
+  }
+
+  describir();
+  return { lista, elemento: cinta, detener, escala, indice, reordenar, enMovimiento: () => !!arrastre };
 }

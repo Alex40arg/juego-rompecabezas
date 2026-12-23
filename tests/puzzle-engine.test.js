@@ -1,4 +1,4 @@
-// Version: v0.2 Alpha
+// Version: v0.3 Alpha
 // Ejecutar con node --test. No requiere navegador ni archivos de imagen.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
