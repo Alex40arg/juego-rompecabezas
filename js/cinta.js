@@ -1,4 +1,4 @@
-// Version: v0.1.1 Alpha
+// Version: v0.2 Alpha
 function iniciarCinta(bandeja, ventana) {
   let destino = ventana.scrollTop;
   let cuadro = 0;
