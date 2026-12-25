@@ -1,4 +1,4 @@
-// Version: v0.3 Alpha
+// Version: v0.4 Alpha
 function iniciarCinta(bandeja, ventana) {
   const lista = ventana.querySelector(".piezas");
   const cinta = ventana.closest(".cinta");

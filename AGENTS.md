@@ -531,3 +531,10 @@ No eliminar respaldos existentes ni realizar commits o pushes automáticamente s
 ## Navegador para pruebas
 
 Priorizar el navegador integrado de Codex o las herramientas de prueba de su entorno. No abrir ni controlar automáticamente el navegador externo personal del usuario. Solo recurrir a uno si es imprescindible y no existe una alternativa integrada adecuada: explicar el motivo y solicitar autorización específica antes de utilizarlo. Documentar las pruebas que no puedan realizarse.
+
+Inciso: **Aclaración sobre Git, GitHub y Sites:**
+
+- No realizar commits ni pushes automáticos al repositorio personal de GitHub del usuario.
+- Se autoriza expresamente realizar los commits y pushes necesarios en el repositorio interno de Sites para completar la publicación.
+- No solicitar autorización adicional para estas operaciones internas de Sites.
+- Mantener el sitio en modo privado. El usuario se encargará de cambiar su visibilidad a público.

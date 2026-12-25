@@ -1,4 +1,4 @@
-/* Version: v0.3 Alpha */
+/* Version: v0.4 Alpha */
 * { box-sizing: border-box; }
 
 body {
@@ -96,6 +96,12 @@ strong {
   box-shadow: 0 0 1em #40ebcc77;
 }
 
+#felicitacion:not(:empty) {
+  margin-top: 1em;
+  color: #68e0ca;
+  font-weight: 600;
+}
+
 .acciones {
   display: grid;
   gap: 1.85cqh;
@@ -117,6 +123,7 @@ button {
 button svg { color: #c1d2e2; }
 
 .tablero {
+  user-select: none;
   aspect-ratio: 1;
   width: 100%;
   padding: 2.75%;
@@ -136,7 +143,16 @@ button svg { color: #c1d2e2; }
 }
 
 .colocadas {
+  pointer-events: none;
   filter: drop-shadow(0 2px 2px #20180575);
+}
+
+.destello {
+  fill: none;
+  stroke: #64fff0;
+  stroke-width: 5;
+  filter: drop-shadow(0 0 6px #00dac9);
+  pointer-events: none;
 }
 
 .contornos {
@@ -272,7 +288,7 @@ h2 { margin: 2.9cqh 0 1.8cqh; font-size: min(9cqw, 3.4cqh); }
   height: min(100%, var(--tamano-pieza));
 }
 
-.piezas svg, [data-pieza] {
+.piezas svg, :where(main, .sueltas, .encastrando) > [data-pieza] {
   display: block;
   pointer-events: none;
   user-select: none;
@@ -283,7 +299,7 @@ h2 { margin: 2.9cqh 0 1.8cqh; font-size: min(9cqw, 3.4cqh); }
   filter: drop-shadow(0 5px 3px #000b);
 }
 
-[data-pieza] use { pointer-events: visiblePainted; cursor: grab; }
+:where(.piezas, .sueltas) [data-pieza] use { pointer-events: visiblePainted; cursor: grab; }
 .ventana.arrastrando, .ventana.arrastrando use, main.moviendo { cursor: grabbing; }
 
 main > [data-pieza] {

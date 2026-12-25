@@ -1,5 +1,12 @@
-// Version: v0.3 Alpha
+// Version: v0.4 Alpha
 const PuzzleEngine = (() => {
+  // Radio de encastre como fracción del lado base menor, sin salientes ni margen SVG.
+  const TOLERANCIA_ENCASTRE = .20;
+
+  function encaja({ ancho, alto }, dx, dy) {
+    return Math.hypot(dx, dy) <= TOLERANCIA_ENCASTRE * Math.min(ancho, alto);
+  }
+
   // Estado local de 32 bits. La mezcla de la cinta no consume la secuencia del corte.
   function aleatorio(semilla) {
     if (!Number.isSafeInteger(semilla)) throw new TypeError("La semilla debe ser entera");
@@ -96,7 +103,7 @@ const PuzzleEngine = (() => {
     return { imagen, filas, columnas, semilla, ancho, alto, piezas };
   }
 
-  return { generar, trazarArista, mezclar };
+  return { generar, trazarArista, mezclar, encaja };
 })();
 
 if (typeof module !== "undefined") module.exports = PuzzleEngine;

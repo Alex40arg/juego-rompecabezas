@@ -1,4 +1,4 @@
-// Version: v0.3 Alpha
+// Version: v0.4 Alpha
 const DEMO = {
   imagen: { src: "assets/puzzles/image_001.webp", width: 1024, height: 1024 },
   filas: 6,
@@ -26,10 +26,9 @@ function distribuir(piezas, estado, semilla) {
   };
 }
 
-function dibujarTablero({ imagen, filas, columnas, piezas }, colocadas, sueltas) {
+function dibujarTablero({ imagen, piezas }, colocadas, sueltas) {
   const tablero = document.querySelector(".tablero svg");
   tablero.setAttribute("viewBox", `0 0 ${imagen.width} ${imagen.height}`);
-  tablero.setAttribute("aria-label", `Tablero de ${filas} por ${columnas} con ${colocadas.length} piezas colocadas`);
   const original = tablero.querySelector("#original");
   for (const nodo of [original, tablero.querySelector("#paisaje")]) {
     nodo.setAttribute("width", imagen.width);
@@ -39,8 +38,6 @@ function dibujarTablero({ imagen, filas, columnas, piezas }, colocadas, sueltas)
   const defs = tablero.querySelector("defs");
   for (const { id, d } of piezas) defs.append(svg("path", { id, d }));
 
-  // Un único recorte compuesto evita costuras de antialiasing entre piezas contiguas.
-  tablero.querySelector("#recorte path").setAttribute("d", colocadas.map(p => p.d).join(" "));
   if (sueltas.length) {
     const contornos = tablero.querySelector(".contornos");
     for (const { id } of colocadas) contornos.append(svg("use", { href: "#" + id }));
@@ -62,12 +59,48 @@ function dibujarCinta({ ancho, alto }, sueltas) {
   }
 }
 
+function actualizarProgreso() {
+  const { filas, columnas, piezas } = puzzle;
+  const cantidad = colocadas.length;
+  const tablero = document.querySelector(".tablero svg");
+  // Un único recorte compuesto evita costuras de antialiasing entre piezas contiguas.
+  tablero.querySelector("#recorte path").setAttribute("d", colocadas.map(p => p.d).join(" "));
+  const estado = cantidad === 1 ? "1 pieza colocada" : `${cantidad} piezas colocadas`;
+  tablero.setAttribute("aria-label", `Tablero de ${filas} por ${columnas} con ${estado}`);
+  document.querySelector("#recuento").textContent = `${cantidad} / ${piezas.length}`;
+  document.querySelector(".progreso").style.setProperty("--avance", (100 * cantidad / piezas.length) + "%");
+  if (cantidad === piezas.length) {
+    tablero.querySelector(".huecos").setAttribute("display", "none");
+    tablero.querySelector(".contornos").setAttribute("display", "none");
+    document.querySelector("#felicitacion").textContent = "¡Felicitaciones!";
+  }
+}
+
+function celebrarEncastre(id) {
+  // Punto de integración del futuro sonido de encastre.
+  const destello = svg("use", { href: "#" + id, class: "destello" });
+  document.querySelector(".encastrando").append(destello);
+  const efecto = destello.animate([{ opacity: 0 }, { opacity: 1, offset: .25 }, { opacity: 0 }],
+    { duration: 250, easing: "ease-out" });
+  efecto.onfinish = () => destello.remove();
+}
+
+function encastrar(nodo) {
+  const pieza = pendientes.get(nodo.dataset.pieza);
+  if (!pieza) return;
+  pendientes.delete(pieza.id);
+  colocadas.push(pieza);
+  document.querySelector(".contornos").append(nodo);
+  actualizarProgreso();
+  celebrarEncastre(pieza.id);
+}
+
 const puzzle = PuzzleEngine.generar(DEMO.imagen, DEMO.filas, DEMO.columnas, DEMO.semilla);
 const { colocadas, sueltas } = distribuir(puzzle.piezas, DEMO.estado, DEMO.semilla);
+const pendientes = new Map(sueltas.map(p => [p.id, p]));
 dibujarTablero(puzzle, colocadas, sueltas);
 dibujarCinta(puzzle, sueltas);
-document.querySelector("#recuento").textContent = `${colocadas.length} / ${puzzle.piezas.length}`;
-document.querySelector(".progreso").style.setProperty("--avance", (100 * colocadas.length / puzzle.piezas.length) + "%");
+actualizarProgreso();
 
 const cinta = iniciarCinta(document.querySelector(".bandeja"), document.querySelector(".ventana"));
-iniciarArrastre(document.querySelector("main"), cinta);
+iniciarArrastre(document.querySelector("main"), cinta, puzzle, encastrar);

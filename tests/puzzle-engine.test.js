@@ -1,11 +1,22 @@
-// Version: v0.3 Alpha
+// Version: v0.4 Alpha
 // Ejecutar con node --test. No requiere navegador ni archivos de imagen.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { generar, mezclar } = require("../js/puzzle-engine.js");
+const { generar, mezclar, encaja } = require("../js/puzzle-engine.js");
 
 const imagen = { src: "assets/puzzles/image_001.webp", width: 1024, height: 1024 };
 const semilla = 20261223;
+
+test("Encastre circular e inclusivo al 20 % del lado base menor", () => {
+  for (const [ancho, alto] of [[100, 150], [150, 100], [100, 100]]) {
+    const base = { ancho, alto };
+    assert.ok(encaja(base, 0, 0));
+    assert.ok(encaja(base, -12, 16));
+    assert.ok(encaja(base, 20, 0));
+    assert.ok(!encaja(base, 0, -20.01));
+    assert.ok(!encaja(base, 15, 15));
+  }
+});
 
 // Aproximar cada Bézier con segmentos y contar cruces de cada línea de píxeles.
 // Los intervalos de todas las piezas deben cubrir el ancho exactamente una vez.

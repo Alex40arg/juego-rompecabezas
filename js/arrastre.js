@@ -1,10 +1,12 @@
-// Version: v0.3 Alpha
+// Version: v0.4 Alpha
 const DURACION_ESCALA_MS = 350;
+const DURACION_ENCASTRE_MS = 150;
 
-function iniciarArrastre(superficie, cinta) {
+function iniciarArrastre(superficie, cinta, puzzle, alEncastrar) {
   const tablero = superficie.querySelector(".tablero");
   const plano = tablero.querySelector("svg");
   const sueltas = plano.querySelector(".sueltas");
+  const encastrando = plano.querySelector(".encastrando");
   const animaciones = new WeakMap();
   let mano = null;
 
@@ -24,8 +26,9 @@ function iniciarArrastre(superficie, cinta) {
     cancelAnimationFrame(animaciones.get(pieza));
     const inicio = performance.now();
     function avanzar() {
-      const t = duracion ? Math.min(1, (performance.now() - inicio) / duracion) : 1;
-      paso(suavizar(t));
+      const transcurrido = performance.now() - inicio;
+      const t = duracion ? Math.min(1, transcurrido / duracion) : 1;
+      paso(suavizar(t), transcurrido);
       if (t < 1) animaciones.set(pieza, requestAnimationFrame(avanzar));
       else animaciones.delete(pieza);
     }
@@ -72,7 +75,8 @@ function iniciarArrastre(superficie, cinta) {
 
   superficie.addEventListener("pointerdown", evento => {
     const pieza = evento.target.closest("[data-pieza]");
-    if (!pieza || evento.button !== 0 || mano || cinta.enMovimiento()) return;
+    if (!pieza || pieza.closest(".encastrando, .colocadas") ||
+        evento.button !== 0 || mano || cinta.enMovimiento()) return;
     evento.preventDefault();
     cinta.detener();
     superficie.setPointerCapture(evento.pointerId);
@@ -107,8 +111,14 @@ function iniciarArrastre(superficie, cinta) {
     const punto = new DOMPoint(m.x, m.y).matrixTransform(matriz.inverse());
     const x = punto.x - agarre.x;
     const y = punto.y - agarre.y;
+    // El viewBox de cada pieza comienza en su destino del motor menos el margen.
+    // Al restarlo, el margen se cancela incluso si la escala aún está cambiando.
+    const encastre = !cancelar && PuzzleEngine.encaja(puzzle, x - caja.x, y - caja.y);
     let ajustar = cancelar;
-    if (!cancelar) {
+    if (encastre) {
+      pieza.setAttribute("x", caja.x);
+      pieza.setAttribute("y", caja.y);
+    } else if (!cancelar) {
       // Limitar solo la silueta pintada, sin contar el margen transparente del SVG.
       const borde = tablero.getBoundingClientRect();
       const forma = pieza.firstElementChild.getBBox();
@@ -124,12 +134,19 @@ function iniciarArrastre(superficie, cinta) {
     const destinoX = pieza.x.baseVal.value;
     const destinoY = pieza.y.baseVal.value;
     pieza.removeAttribute("style");
-    sueltas.append(pieza);
+    const capa = encastre ? encastrando : sueltas;
+    capa.append(pieza);
 
-    // Si se soltó antes de terminar el cambio de tamaño, completar solo el tiempo restante.
-    const duracion = ajustar ? DURACION_ESCALA_MS : Math.max(0, m.fin - performance.now());
-    animar(pieza, t => {
-      if (t === 1) return pieza.removeAttribute("transform");
+    // Trasladar en 150 ms y completar en paralelo lo que reste de la escala original.
+    const traslado = encastre ? DURACION_ENCASTRE_MS : ajustar ? DURACION_ESCALA_MS : 0;
+    const duracion = Math.max(traslado, m.fin - performance.now());
+    animar(pieza, (avance, transcurrido) => {
+      if (avance === 1) {
+        pieza.removeAttribute("transform");
+        if (encastre) alEncastrar(pieza);
+        return;
+      }
+      const t = traslado ? suavizar(Math.min(1, transcurrido / traslado)) : 1;
       const s = escalaActual(m, matriz.a) / matriz.a;
       const dx = (x - destinoX) * (1 - t) + (destinoX + agarre.x) * (1 - s);
       const dy = (y - destinoY) * (1 - t) + (destinoY + agarre.y) * (1 - s);
@@ -158,7 +175,7 @@ function iniciarArrastre(superficie, cinta) {
   function soltar(evento) {
     if (!mano || (evento.type !== "blur" && evento.pointerId !== mano.id)) return;
     const m = mano;
-    const confirmar = evento.type === "pointerup";
+    const confirmar = evento.type === "pointerup" && evento.button === 0;
     if (confirmar) mover(evento);
     mano = null;
     superficie.classList.remove("moviendo");
