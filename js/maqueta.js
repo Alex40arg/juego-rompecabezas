@@ -1,8 +1,12 @@
-// Version: v0.4.1 Alpha
+// Version: v0.6 Alpha
+const cantidades = new URLSearchParams(location.search).getAll("piezas");
+const lado = cantidades.length === 1 && ["16", "36", "64"].includes(cantidades[0])
+  ? Math.sqrt(Number(cantidades[0])) : 6;
+
 const DEMO = {
   imagen: { src: "assets/puzzles/image_001.webp", width: 1024, height: 1024 },
-  filas: 6,
-  columnas: 6,
+  filas: lado,
+  columnas: lado,
   semilla: 20261223,
   estado: "libre" // "libre", "parcial" o "completo"
 };

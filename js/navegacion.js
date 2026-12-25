@@ -1,4 +1,4 @@
-// Version: v0.5 Alpha
+// Version: v0.6 Alpha
 (() => {
   const menu = document.getElementById("menu");
   let origen;
@@ -7,8 +7,13 @@
     boton.addEventListener("click", () => {
       const destino = boton.dataset.ir;
       // Cada partida tiene su propio documento y sus propios eventos de arrastre.
-      if (!menu || destino === "juego") {
-        location.replace(menu ? "juego.html" : "index.html");
+      if (!menu) {
+        location.replace("index.html");
+        return;
+      }
+      if (destino === "juego") {
+        const piezas = document.querySelector('input[name="piezas"]:checked').value;
+        location.replace("juego.html?" + new URLSearchParams({ piezas }));
         return;
       }
 

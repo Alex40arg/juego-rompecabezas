@@ -1,4 +1,4 @@
-/* Version: v0.5 Alpha */
+/* Version: v0.6 Alpha */
 * { box-sizing: border-box; }
 
 body {
@@ -136,8 +136,8 @@ nav button:enabled:not(.principal) svg, li::marker { color: #6ce3cf; }
 .categorias { justify-content: space-between; padding-inline: 1em; }
 fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
 legend { padding: 0; margin-bottom: .5em; font-weight: 600; }
-.tamanos { display: grid; grid-template-columns: repeat(5, 1fr); gap: .35em; }
-.tamanos label { position: relative; }
+.tamanos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35em; }
+.tamanos label { position: relative; text-align: center; }
 .tamanos input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .tamanos input:disabled { cursor: default; }
 p { text-align: center; color: #ccdaeb; margin: 1em 0; }

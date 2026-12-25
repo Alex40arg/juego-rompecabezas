@@ -1,4 +1,4 @@
-<!-- Version: v0.5 Alpha -->
+<!-- Version: v0.6 Alpha -->
 <!doctype html>
 <html lang="es">
 <head>
@@ -39,13 +39,11 @@
         <div>
           <button class="categorias" disabled>Todas las categorías <span aria-hidden="true">⌄</span></button>
           <fieldset>
-            <legend>Cantidad de piezas</legend>
+            <legend>Dificultad</legend>
             <div class="tamanos">
-              <label><input type="radio" name="piezas" value="9" disabled><span>9</span></label>
-              <label><input type="radio" name="piezas" value="16" disabled><span>16</span></label>
-              <label><input type="radio" name="piezas" value="36" checked><span>36</span></label>
-              <label><input type="radio" name="piezas" value="64" disabled><span>64</span></label>
-              <label><input type="radio" name="piezas" value="100" disabled><span>100</span></label>
+              <label><input type="radio" name="piezas" value="16"><span>Fácil<br>16 piezas</span></label>
+              <label><input type="radio" name="piezas" value="36" checked><span>Normal<br>36 piezas</span></label>
+              <label><input type="radio" name="piezas" value="64"><span>Difícil<br>64 piezas</span></label>
             </div>
           </fieldset>
           <button class="principal" data-ir="juego">Jugar</button>
@@ -72,7 +70,7 @@
         <li>Usá la rueda del mouse sobre la cinta para ver más piezas.</li>
         <li>Mantené presionado el botón izquierdo y arrastrá una pieza al tablero.</li>
         <li>Soltala cerca de su lugar. Si encaja, verás un destello y la pieza quedará fija.</li>
-        <li>Podés mover las piezas sueltas o devolverlas a la cinta. Completá las 36 para terminar.</li>
+        <li>Podés mover las piezas sueltas o devolverlas a la cinta. Encajá todas las piezas para terminar.</li>
       </ol>
       <p>Al volver al menú se pierde el avance de la partida.</p>
       <button data-ir="menu">Volver al menú</button>

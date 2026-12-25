@@ -53,3 +53,10 @@
 - Creados juego.html, css/pantallas.css y js/navegacion.js. Modificados index.html, css/estilos.css y log.md. Sin eliminaciones. Cada partida abre un documento nuevo. Volver al menú descarta el avance.
 - Los cuatro módulos JS del juego coinciden byte por byte con v0.4.1. Se mantienen 350 ms de escala, 150 ms de encastre y 250 ms de destello.
 - Sintaxis de navegación correcta y 13/13 pruebas de Node. En navegador integrado por HTTP local a 1366 × 610, 1366 × 768 y 1920 × 1080 se verificaron navegación, selector, ausencia de scroll general, rueda y un encastre con eventos simulados, regreso y nueva partida en 0/36. Se esperó el movimiento de la cinta por la baja frecuencia de cuadros en segundo plano. Pendientes valoración visual y prueba con mouse físico.
+
+## v0.6 Alpha — 2026-12-25
+
+- Nueva partida ofrece Fácil (16), Normal (36, predeterminada) y Difícil (64). El parámetro piezas admite un único valor válido y vuelve a Normal en otro caso. Instrucciones sin cantidad fija. El motor conserva 3 × 3 y 10 × 10.
+- Modificados index.html, juego.html (versión), css/pantallas.css, js/navegacion.js, js/maqueta.js y log.md. Sin altas ni bajas funcionales. Se reutilizan los cálculos por grilla, la cinta de tres columnas y los tiempos de escala, encastre y destello de 350, 150 y 250 ms.
+- Sintaxis correcta, 13/13 pruebas de Node y seis casos de apertura predeterminada. En navegador integrado por HTTP local, 12 victorias con eventos y reloj simulados en 1366 × 610, 1366 × 768, 1600 × 900 y 1920 × 1080. Verificados reinicio, contornos, rueda, reordenamiento, devolución, tolerancia, esquinas, bordes, interior y progreso. Desvío de agarre inferior a 0,01 px en las muestras. Reducción al tablero comprobada con miniaturas ampliadas solo durante una prueba adicional.
+- Arrastre directo en Difícil. Con reloj real, la prueba automática completó Fácil y agotó la espera de la rueda en Normal en segundo plano. Pendientes la valoración con mouse físico y la apertura directa por file://.
