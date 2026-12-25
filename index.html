@@ -1,74 +1,81 @@
-<!-- Version: v0.4.1 Alpha -->
+<!-- Version: v0.5 Alpha -->
 <!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rompecabezas</title>
-  <link rel="stylesheet" href="css/estilos.css">
-  <script defer src="js/puzzle-engine.js"></script>
-  <script defer src="js/cinta.js"></script>
-  <script defer src="js/arrastre.js"></script>
-  <script defer src="js/maqueta.js"></script>
+  <link rel="stylesheet" href="css/pantallas.css">
+  <script defer src="js/navegacion.js"></script>
 </head>
 <body>
   <main>
-    <section class="panel controles">
-      <h1><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 5H8C5-1 15-1 12 5H17Q19 5 19 7V11C25 8 25 18 19 15V20Q19 22 17 22H12C15 16 5 16 8 22H3Q1 22 1 20V15C7 18 7 8 1 11V7Q1 5 3 5"/></svg>Rompecabezas</h1>
-      <div class="estado">
-        <div>Tiempo <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8.5"/><path d="M9 2h6m-3 0v3m6 2 2-2m-8 4v5"/></svg>
-          <strong>08:42</strong>
-        </div>
-        <div>Piezas colocadas
-          <strong id="recuento"></strong>
-          <div class="progreso" aria-hidden="true"></div>
-          <div id="felicitacion" role="status"></div>
-        </div>
+    <section id="menu" aria-labelledby="titulo">
+      <!-- Espacio para la futura ilustración de portada. -->
+      <div class="portada" aria-hidden="true">
+        <img src="assets/puzzles/image_001.webp" alt="">
+        <svg viewBox="0 0 300 300">
+          <path d="M100 0v35c0 10-20-7-20 15s20 5 20 15v70c0 10 20-7 20 15s-20 5-20 15v70c0 10-20-7-20 15s20 5 20 15v35
+                   M200 0v35c0 10 20-7 20 15s-20 5-20 15v70c0 10-20-7-20 15s20 5 20 15v70c0 10 20-7 20 15s-20 5-20 15v35
+                   M0 100h35c10 0-7 20 15 20s5-20 15-20h70c10 0-7-20 15-20s5 20 15 20h70c10 0-7 20 15 20s5-20 15-20h35
+                   M0 200h35c10 0-7-20 15-20s5 20 15 20h70c10 0-7 20 15 20s5-20 15-20h70c10 0-7-20 15-20s5 20 15 20h35"/>
+        </svg>
       </div>
-      <div class="acciones">
-        <button disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12Q12-4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="3"/></svg>Mostrar guía</button>
-        <button disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v.2"/></svg>Ayuda</button>
-        <button disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3" d="M8 5v14m8-14v14"/></svg>Pausa</button>
-        <button disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h13l5 5v13H3ZM7 3v6h8V3M7 21v-8h10v8"/></svg>Guardar partida</button>
-        <button disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Volver al menú</button>
+      <div>
+        <h1 id="titulo">Rompecabezas</h1>
+        <nav aria-label="Menú principal">
+          <button class="principal" data-ir="seleccion"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3v18l15-9Z"/></svg>Nueva partida</button>
+          <button disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2"/></svg>Continuar partida</button>
+          <button data-ir="configuracion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m6 0h8M3 17h9m6 0h3"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>Configuración</button>
+          <button data-ir="instrucciones"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v.2"/></svg>Instrucciones</button>
+        </nav>
       </div>
     </section>
 
-    <div class="tablero">
-      <svg role="img">
-        <defs>
-          <image id="original"/>
-          <pattern id="paisaje" patternUnits="userSpaceOnUse">
-            <use href="#original"/>
-          </pattern>
-          <clipPath id="recorte"><path/></clipPath>
-        </defs>
-        <g class="huecos"></g>
-        <g class="colocadas">
-          <use href="#original" clip-path="url(#recorte)"/>
-          <g class="contornos"></g>
-        </g>
-        <g class="encastrando"></g>
-        <g class="sueltas"></g>
-      </svg>
-    </div>
-
-    <section class="panel bandeja" aria-labelledby="titulo-bandeja">
-      <button disabled>Imagen de referencia</button>
-      <h2 id="titulo-bandeja">Piezas sueltas</h2>
-      <div class="filtro">
-        <button disabled aria-pressed="true">Todas</button>
-        <button disabled aria-pressed="false">Bordes y esquinas</button>
-      </div>
-      <div class="cinta" role="group">
-        <div class="rodillo"></div>
-        <div class="banda">
-          <div class="ventana">
-            <div class="piezas" aria-hidden="true"></div>
-          </div>
+    <section hidden id="seleccion" aria-labelledby="nueva">
+      <h1 id="nueva" tabindex="-1">Nueva partida</h1>
+      <div class="galeria">
+        <img src="assets/puzzles/image_001.webp" alt="Pueblo costero con barcas en el puerto">
+        <div>
+          <button class="categorias" disabled>Todas las categorías <span aria-hidden="true">⌄</span></button>
+          <fieldset>
+            <legend>Cantidad de piezas</legend>
+            <div class="tamanos">
+              <label><input type="radio" name="piezas" value="9" disabled><span>9</span></label>
+              <label><input type="radio" name="piezas" value="16" disabled><span>16</span></label>
+              <label><input type="radio" name="piezas" value="36" checked><span>36</span></label>
+              <label><input type="radio" name="piezas" value="64" disabled><span>64</span></label>
+              <label><input type="radio" name="piezas" value="100" disabled><span>100</span></label>
+            </div>
+          </fieldset>
+          <button class="principal" data-ir="juego">Jugar</button>
         </div>
-        <div class="rodillo"></div>
       </div>
+      <button data-ir="menu">Volver al menú</button>
+    </section>
+
+    <section hidden id="configuracion" aria-labelledby="opciones">
+      <h1 id="opciones" tabindex="-1">Configuración</h1>
+      <p>Estas opciones estarán disponibles próximamente.</p>
+      <ul>
+        <li>Modo de encastre</li>
+        <li>Tipo de tablero</li>
+        <li>Ayudas</li>
+        <li>Sonidos y música</li>
+      </ul>
+      <button data-ir="menu">Volver al menú</button>
+    </section>
+
+    <section hidden id="instrucciones" aria-labelledby="guia">
+      <h1 id="guia" tabindex="-1">Instrucciones</h1>
+      <ol>
+        <li>Usá la rueda del mouse sobre la cinta para ver más piezas.</li>
+        <li>Mantené presionado el botón izquierdo y arrastrá una pieza al tablero.</li>
+        <li>Soltala cerca de su lugar. Si encaja, verás un destello y la pieza quedará fija.</li>
+        <li>Podés mover las piezas sueltas o devolverlas a la cinta. Completá las 36 para terminar.</li>
+      </ol>
+      <p>Al volver al menú se pierde el avance de la partida.</p>
+      <button data-ir="menu">Volver al menú</button>
     </section>
   </main>
 </body>

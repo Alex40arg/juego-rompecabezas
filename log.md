@@ -46,3 +46,10 @@
 - 13/13 pruebas de Node. Geometría original, incluido 4 × 7, y comprobaciones de variedad, cobertura, tangencias, márgenes y semilla en 3 × 3, 4 × 4, 6 × 6, 8 × 8 y 10 × 10 con 12 semillas por tamaño. Prueba adicional de 505 tableros y 39.188 aristas internas, sin rachas mayores de dos ni salientes fuera del margen del 26 %.
 - En el navegador integrado se verificaron el tablero inicial y un arrastre directo. Dos partidas con eventos simulados a 1366 × 610 y 1920 × 1080 terminaron con 36 nodos únicos y cero píxeles distintos del WebP al rasterizar el SVG final a 1024 × 1024. Sin errores de consola. Se amplió la espera en la prueba de rueda por la baja frecuencia de fotogramas en segundo plano. Pendiente valoración visual del usuario y de la fluidez con mouse físico.
 - Respaldo completo v0.4 verificado antes de editar. ZIP de revisión v0.4.1 sin `assets/`. Recursos y ZIP previos conservados.
+
+## v0.5 Alpha — 2026-12-25
+
+- Menú principal, selección de la única imagen, configuración provisional e instrucciones. La portada reutiliza image_001.webp hasta contar con la ilustración. Solo 36 piezas disponibles. Continuar y categorías deshabilitados.
+- Creados juego.html, css/pantallas.css y js/navegacion.js. Modificados index.html, css/estilos.css y log.md. Sin eliminaciones. Cada partida abre un documento nuevo. Volver al menú descarta el avance.
+- Los cuatro módulos JS del juego coinciden byte por byte con v0.4.1. Se mantienen 350 ms de escala, 150 ms de encastre y 250 ms de destello.
+- Sintaxis de navegación correcta y 13/13 pruebas de Node. En navegador integrado por HTTP local a 1366 × 610, 1366 × 768 y 1920 × 1080 se verificaron navegación, selector, ausencia de scroll general, rueda y un encastre con eventos simulados, regreso y nueva partida en 0/36. Se esperó el movimiento de la cinta por la baja frecuencia de cuadros en segundo plano. Pendientes valoración visual y prueba con mouse físico.

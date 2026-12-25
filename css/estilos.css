@@ -1,4 +1,4 @@
-/* Version: v0.4.1 Alpha */
+/* Version: v0.5 Alpha */
 * { box-sizing: border-box; }
 
 body {
@@ -121,6 +121,8 @@ button {
 }
 
 button svg { color: #c1d2e2; }
+.acciones [data-ir="menu"] { cursor: pointer; border-color: #62d6c4; }
+.acciones [data-ir="menu"]:hover { background: #405c70; }
 
 .tablero {
   user-select: none;
