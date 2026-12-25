@@ -1,4 +1,4 @@
-// Version: v0.4 Alpha
+// Version: v0.4.1 Alpha
 const DEMO = {
   imagen: { src: "assets/puzzles/image_001.webp", width: 1024, height: 1024 },
   filas: 6,

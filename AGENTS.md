@@ -127,7 +127,7 @@ Como criterio general:
 
 La versión declarada en el código debe mantenerse coherente con:
 
-* el paquete completo guardado en `review/`;
+* el ZIP de revisión guardado en `review/`;
 * la entrada correspondiente en `log.md`.
 
 No cambiar números de versión arbitrariamente si el proyecto ya utiliza una secuencia definida.
@@ -136,7 +136,11 @@ No cambiar números de versión arbitrariamente si el proyecto ya utiliza una se
 
 # 6. Respaldo y paquetes de revisión
 
-Usar exclusivamente los ZIP en `review/` según los dos tipos detallados al final de este documento. Antes de modificar archivos funcionales, comprobar que exista un respaldo completo recuperable de la versión vigente; un ZIP liviano de revisión no lo sustituye. Si falta, generarlo y verificarlo incluyendo todos los recursos. La primera implementación no necesita respaldo anterior. Conservar todos los respaldos y paquetes existentes sin sobrescribirlos. No crear una versión por análisis sin modificaciones.
+Al finalizar cada iteración de desarrollo, generar un único ZIP de revisión en `review/`. Excluir toda la carpeta `assets/` y sus subcarpetas. Para ejecutar el juego se requieren los recursos locales de `assets/`.
+
+No exigir un respaldo completo para comenzar a trabajar ni generar ZIP adicionales con sufijo `_full` antes o después de modificar el proyecto. Crear un respaldo completo solo por solicitud expresa del usuario. Conservar intactos todos los ZIP anteriores y los recursos originales del proyecto.
+
+Los análisis sin modificaciones y las actualizaciones exclusivas de esta política no generan una nueva versión del juego ni un ZIP.
 
 ---
 
@@ -459,17 +463,15 @@ Ante incertidumbre sobre una parte del proyecto que no necesita cambiarse, dejar
 Agregado: 
 ## Versionado, respaldo y empaquetado para revisión
 
-Al finalizar cada iteración de desarrollo, una vez completadas las modificaciones, las pruebas y la actualización de la documentación, realizar las siguientes tareas:
+Aplicar la sección 6 al terminar las modificaciones, las pruebas y la actualización de la documentación de cada iteración de desarrollo.
 
 ### Empaquetado
 
 - Crear una carpeta `review/` en la raíz del proyecto si todavía no existe.
-- Generar un ZIP de revisión habitual con la versión actual del proyecto, independientemente de qué archivos hayan sido modificados durante la iteración. Es liviano: excluye `assets/music/` y `assets/sfx/`, incluyendo todas sus subcarpetas. Conserva código, imágenes, documentación, configuración y tests. Declarar expresamente la ausencia del audio en `REVIEW_SUMMARY.md`.
-- Generar un ZIP de respaldo completo cuando se solicite o sea necesario para un respaldo recuperable o una publicación. Incluye todos los recursos funcionales, también `assets/music/` y `assets/sfx/` con sus subcarpetas. Identificarlo con un sufijo como `_full` cuando deba coexistir con el ZIP de revisión de la misma versión.
+- Generar un único ZIP de revisión con el código fuente, los estilos, los datos, las pruebas, la documentación y la configuración pertinentes, respetando las exclusiones indicadas más abajo.
 - Mantener la estructura relativa de carpetas y archivos.
-- Incluir todos los archivos de código fuente, estilos, datos, recursos gráficos y demás elementos pertinentes; los sonidos se incluyen en el respaldo completo y se excluyen únicamente del ZIP habitual de revisión.
 - Incluir AGENTS.md, README.md, DEVELOPMENT_SPEC.md, LOG.md y los demás archivos de documentación y configuración relevantes.
-- Verificar que el respaldo completo sea autocontenido y pueda utilizarse independientemente de la carpeta original. Verificar también el ZIP de revisión de forma independiente, documentando que no incluye reproducción de audio; para revisarla se necesitan los recursos locales intactos o el respaldo completo.
+- Verificar la integridad y el contenido del ZIP de revisión, incluida la ausencia de cualquier entrada bajo `assets/`.
 
 ### Resumen de la iteración
 
@@ -482,17 +484,18 @@ Incluir dentro del ZIP un archivo `REVIEW_SUMMARY.md` que contenga:
 - Pruebas realizadas y sus resultados.
 - Decisiones técnicas o de diseño adoptadas.
 - Problemas conocidos y funcionalidades pendientes.
+- Una indicación expresa de que el ZIP de revisión excluye toda la carpeta `assets/` y que para ejecutar el juego se necesita la carpeta local `assets/` junto a `index.html`, con su estructura original.
 
 ### Exclusiones
 
-No incluir en el ZIP:
+Excluir del ZIP de revisión los siguientes elementos.
 
-- Solo en el ZIP habitual de revisión: `assets/music/` y `assets/sfx/`, con todas sus subcarpetas. No eliminar ni modificar los audios del proyecto al empaquetar. Esta exclusión no se aplica a respaldos completos ni publicaciones.
+- La carpeta `assets/` completa, incluidos todos sus archivos y subcarpetas, sin excepciones.
 - La propia carpeta `review/`.
 - La carpeta `.git/`.
 - La carpeta `reference/`, salvo que contenga recursos necesarios para la ejecución.
 - La carpeta `screenshots/`, propiedad del usuario: no eliminarla, modificarla ni moverla; únicamente excluirla del ZIP.
-- Capturas generadas por Codex durante sus pruebas, salvo imágenes que sean recursos funcionales de la aplicación.
+- Capturas generadas por Codex durante sus pruebas.
 - Carpetas temporales de extracción, validación o integridad del ZIP.
 - Copias de versiones anteriores.
 - Archivos temporales y cachés.
@@ -505,25 +508,20 @@ No incluir en el ZIP:
 - Tras verificar correctamente el ZIP, eliminar únicamente los archivos y directorios temporales creados por Codex para esa operación, comprobando antes sus rutas absolutas.
 - No dejar directorios de extracción o verificación dentro de `review/`: esta carpeta debe contener los ZIP conservados, sin residuos de comprobación.
 - No eliminar, mover ni modificar carpetas o archivos del usuario ajenos a la verificación. Conservar los ZIP anteriores.
-- Los paquetes contienen únicamente código, recursos funcionales, documentación y configuración pertinentes; no excluir imágenes necesarias para ejecutar la aplicación.
 
 ### Nomenclatura y conservación
 
 - Utilizar el formato `nombre_proyecto_vX.X.zip`.
 - No sobrescribir paquetes de versiones anteriores.
-- Si existen varias revisiones de una misma versión, utilizar un identificador adicional, por ejemplo `nombre_proyecto_v0.2_rev02.zip`.
+- Si una nueva iteración conserva una versión ya empaquetada, usar un identificador adicional para su único ZIP de revisión, por ejemplo `nombre_proyecto_v0.2_rev02.zip`.
 - Agregar `review/` al archivo `.gitignore`.
-- Verificar la integridad del ZIP generado.
 - Informar su ruta, nombre y tamaño en el mensaje final de cada iteración.
 
 ### Política de respaldo
 
-La carpeta `review/` cumple una doble función:
+Los respaldos completos son una operación independiente del empaquetado de revisión. Solo si el usuario solicita expresamente un respaldo completo, incluir en él todos los recursos funcionales, incluida `assets/`, y verificar que pueda utilizarse independientemente de la carpeta original. Una publicación no implica una solicitud de respaldo.
 
-1. Facilitar la revisión externa de cada iteración.
-2. Conservar una copia completa de cada versión del proyecto.
-
-No crear respaldos parciales adicionales: los ZIP completos de `review/` preservan las versiones recuperables y los ZIP livianos facilitan la revisión habitual. Conservar intactos todos los respaldos y paquetes anteriores existentes.
+Conservar intactos los ZIP anteriores y los recursos originales. No borrar, mover ni modificar recursos para excluirlos del ZIP de revisión.
 
 El control de versiones mediante Git y GitHub se mantiene como sistema complementario.
 

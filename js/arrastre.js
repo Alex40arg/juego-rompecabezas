@@ -1,4 +1,4 @@
-// Version: v0.4 Alpha
+// Version: v0.4.1 Alpha
 const DURACION_ESCALA_MS = 350;
 const DURACION_ENCASTRE_MS = 150;
 
