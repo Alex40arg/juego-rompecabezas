@@ -1,4 +1,4 @@
-// Version: v0.7.1 Alpha
+// Version: v0.8.1 Alpha
 const cantidades = new URLSearchParams(location.search).getAll("piezas");
 const lado = cantidades.length === 1 && ["16", "36", "64"].includes(cantidades[0])
   ? Math.sqrt(Number(cantidades[0])) : 6;
@@ -54,7 +54,7 @@ function dibujarTablero({ imagen, piezas }, colocadas, sueltas) {
 
 function prepararReferencia({ imagen }) {
   const boton = document.querySelector("#referencia");
-  const dialogo = document.querySelector("dialog");
+  const dialogo = document.querySelector("#imagen");
   dialogo.querySelector("img").src = imagen.src;
   boton.addEventListener("click", () => {
     if (!document.querySelector(".moviendo, .arrastrando")) dialogo.showModal();
@@ -76,6 +76,70 @@ function dibujarCinta({ ancho, alto, filas, columnas }, sueltas) {
   }
 }
 
+function iniciarCronometro() {
+  const tiempo = document.querySelector("#tiempo");
+  const boton = document.querySelector("#pausa");
+  const dialogo = document.querySelector("#descanso");
+  const superficie = document.querySelector("main");
+  let inicio = performance.now();
+  let acumulado = 0;
+  let aviso;
+  let efectos = [];
+
+  // El mismo tiempo activo gobierna el reloj y los movimientos de las piezas.
+  function transcurrido() {
+    return acumulado + (inicio === null ? 0 : performance.now() - inicio);
+  }
+
+  function mostrar() {
+    const ms = transcurrido();
+    const segundos = Math.floor(ms / 1000);
+    const partes = [Math.floor(segundos / 60) % 60, segundos % 60];
+    if (segundos >= 3600) partes.unshift(Math.floor(segundos / 3600));
+    tiempo.textContent = partes.map(n => String(n).padStart(2, "0")).join(":");
+    if (inicio !== null) aviso = setTimeout(mostrar, 1000 - ms % 1000);
+  }
+
+  function detener() {
+    acumulado = transcurrido();
+    inicio = null;
+    clearTimeout(aviso);
+    mostrar();
+  }
+
+  boton.addEventListener("click", () => {
+    if (inicio === null || superficie.matches(".moviendo") || cinta.enMovimiento()) return;
+    detener();
+    cinta.detener();
+    efectos = superficie.getAnimations({ subtree: true }).filter(a => a.playState === "running");
+    for (const efecto of efectos) efecto.pause();
+    superficie.classList.add("en-pausa");
+    dialogo.showModal();
+  });
+
+  function reanudar() {
+    if (dialogo.open || !superficie.classList.contains("en-pausa")) return;
+    superficie.classList.remove("en-pausa");
+    for (const efecto of efectos) efecto.play();
+    efectos = [];
+    inicio = performance.now();
+    mostrar();
+    boton.focus({ preventScroll: true });
+  }
+
+  dialogo.addEventListener("close", reanudar);
+  dialogo.querySelector("button").addEventListener("click", () => dialogo.close());
+
+  mostrar();
+  return {
+    transcurrido,
+    finalizar() {
+      detener();
+      boton.disabled = true;
+    }
+  };
+}
+
 function actualizarProgreso() {
   const { filas, columnas, piezas } = puzzle;
   const cantidad = colocadas.length;
@@ -87,6 +151,7 @@ function actualizarProgreso() {
   document.querySelector("#recuento").textContent = `${cantidad} / ${piezas.length}`;
   document.querySelector(".progreso").style.setProperty("--avance", (100 * cantidad / piezas.length) + "%");
   if (cantidad === piezas.length) {
+    cronometro.finalizar();
     tablero.querySelector(".huecos").setAttribute("display", "none");
     tablero.querySelector(".contornos").setAttribute("display", "none");
     document.querySelector("#felicitacion").textContent = "¡Felicitaciones!";
@@ -118,7 +183,8 @@ const pendientes = new Map(sueltas.map(p => [p.id, p]));
 dibujarTablero(puzzle, colocadas, sueltas);
 prepararReferencia(puzzle);
 dibujarCinta(puzzle, sueltas);
-actualizarProgreso();
 
 const cinta = iniciarCinta(document.querySelector(".bandeja"), document.querySelector(".ventana"));
-iniciarArrastre(document.querySelector("main"), cinta, puzzle, encastrar);
+const cronometro = iniciarCronometro();
+actualizarProgreso();
+iniciarArrastre(document.querySelector("main"), cinta, puzzle, encastrar, cronometro.transcurrido);

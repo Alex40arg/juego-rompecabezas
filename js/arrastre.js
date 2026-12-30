@@ -1,8 +1,8 @@
-// Version: v0.7 Alpha
+// Version: v0.8 Alpha
 const DURACION_ESCALA_MS = 350;
 const DURACION_ENCASTRE_MS = 150;
 
-function iniciarArrastre(superficie, cinta, puzzle, alEncastrar) {
+function iniciarArrastre(superficie, cinta, puzzle, alEncastrar, tiempoActivo) {
   const tablero = superficie.querySelector(".tablero");
   const plano = tablero.querySelector("svg");
   const sueltas = plano.querySelector(".sueltas");
@@ -24,9 +24,13 @@ function iniciarArrastre(superficie, cinta, puzzle, alEncastrar) {
 
   function animar(pieza, paso, duracion = DURACION_ESCALA_MS) {
     cancelAnimationFrame(animaciones.get(pieza));
-    const inicio = performance.now();
+    const inicio = tiempoActivo();
     function avanzar() {
-      const transcurrido = performance.now() - inicio;
+      if (superficie.classList.contains("en-pausa")) {
+        animaciones.set(pieza, requestAnimationFrame(avanzar));
+        return;
+      }
+      const transcurrido = tiempoActivo() - inicio;
       const t = duracion ? Math.min(1, transcurrido / duracion) : 1;
       paso(suavizar(t), transcurrido);
       if (t < 1) animaciones.set(pieza, requestAnimationFrame(avanzar));
@@ -38,11 +42,11 @@ function iniciarArrastre(superficie, cinta, puzzle, alEncastrar) {
   // El tamaño conserva su propio reloj al soltar, aunque empiece el traslado a una reserva.
   function iniciarEscala(m) {
     m.desde = m.escala;
-    m.fin = performance.now() + DURACION_ESCALA_MS;
+    m.fin = tiempoActivo() + DURACION_ESCALA_MS;
   }
 
   function escalaActual(m, destino) {
-    const restante = m.fin - performance.now();
+    const restante = m.fin - tiempoActivo();
     if (restante <= 0) return destino;
     return m.desde + (destino - m.desde) * suavizar(1 - restante / DURACION_ESCALA_MS);
   }
@@ -140,7 +144,7 @@ function iniciarArrastre(superficie, cinta, puzzle, alEncastrar) {
 
     // Trasladar en 150 ms y completar en paralelo lo que reste de la escala original.
     const traslado = encastre ? DURACION_ENCASTRE_MS : ajustar ? DURACION_ESCALA_MS : 0;
-    const duracion = Math.max(traslado, m.fin - performance.now());
+    const duracion = Math.max(traslado, m.fin - tiempoActivo());
     animar(pieza, (avance, transcurrido) => {
       if (avance === 1) {
         pieza.removeAttribute("transform");

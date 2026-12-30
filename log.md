@@ -81,3 +81,18 @@
 - «Imagen de referencia» abre directamente el diálogo existente. Eliminada la miniatura y su código. Cerrar y Escape devuelven el foco al botón sin desplazar la vista. La cinta conserva su altura máxima. El filtro, probado satisfactoriamente por el usuario, permanece intacto.
 - Modificados juego.html, css/estilos.css, js/maqueta.js y log.md. Sin altas ni bajas funcionales. Antes de editar se confirmó la integridad de v0.7 frente al ZIP y el estado limpio de Git tras recuperar el amend.
 - Sintaxis correcta y 13/13 pruebas de Node. En navegador integrado por HTTP local, 36 ciclos automatizados con ambos filtros, 16, 36 y 64 piezas a 1366 × 610, 1366 × 768 y 1920 × 1080. Medidas y orden iniciales idénticos a v0.7. Se conservaron tamaño, orden, desplazamiento y selección durante la consulta. Foco comprobado con Cerrar y, en Difícil, con Escape. Sin errores de consola.
+
+## v0.8 Alpha — 2026-12-30
+
+- Cronómetro desde 00:00 con horas a partir de 60 minutos. Se mide el tiempo activo con performance.now(), incluida la consulta de referencia. El último encastre fija el resultado y deshabilita Pausa.
+- «Partida en pausa» bloquea el juego y oculta tablero y piezas sin cambiar sus dimensiones. Continuar conserva posiciones, filtro, desplazamiento y movimientos de piezas en curso. Se detiene la inercia de la rueda.
+- Modificados juego.html, css/estilos.css, js/maqueta.js, js/arrastre.js y log.md. Sin altas ni bajas funcionales.
+- Sintaxis correcta y 13/13 pruebas de Node. Navegador integrado por HTTP local con reloj y eventos simulados. 18 victorias en 16, 36 y 64 piezas a 1366 × 610, 1366 × 768, 1600 × 900, 1920 × 1080, 1280 × 720 y 1024 × 768. Dimensiones iniciales medidas idénticas a v0.7.1. Tres pausas sucesivas y otra durante el último encastre por partida, sin pérdida de progreso. Verificados formato con horas y tiempo fijo tras ganar.
+- Con reloj real se verificaron pausa, bloqueo de Escape, foco, filtro, referencia y nueva partida desde el menú. Pendientes valoración visual y prueba con mouse físico.
+
+## v0.8.1 Alpha — 2026-12-30
+
+- Reproducido en v0.8 el bloqueo tras Pausa y dos pulsaciones de Escape. Solo Continuar restauraba la partida. Ahora el evento close del diálogo de pausa reanuda una sola vez el tablero, la cinta, las animaciones y el reloj. Se ignoran cierres duplicados. El diálogo de referencia sigue independiente.
+- Modificados js/maqueta.js, juego.html (solo versión) y log.md. Sin altas ni bajas funcionales ni cambios de estilos.
+- Sintaxis correcta y 13/13 pruebas de Node. En navegador integrado con reloj real se corrigió el caso reportado y se verificaron ocho ciclos automatizados con clics, Enter y Escape simple y repetido. La referencia mantuvo el reloj activo y recuperó el foco al cerrar.
+- 18 victorias con eventos y reloj simulados en las tres dificultades y las seis resoluciones de v0.8. Se conservaron medidas, filtro, desplazamiento, posiciones y último encastre. Un temporizador al reanudar incluso ante close duplicado, ninguno en pausa o al ganar. Pendiente prueba física del usuario.
