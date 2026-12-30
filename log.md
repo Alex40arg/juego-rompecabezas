@@ -96,3 +96,8 @@
 - Modificados js/maqueta.js, juego.html (solo versión) y log.md. Sin altas ni bajas funcionales ni cambios de estilos.
 - Sintaxis correcta y 13/13 pruebas de Node. En navegador integrado con reloj real se corrigió el caso reportado y se verificaron ocho ciclos automatizados con clics, Enter y Escape simple y repetido. La referencia mantuvo el reloj activo y recuperó el foco al cerrar.
 - 18 victorias con eventos y reloj simulados en las tres dificultades y las seis resoluciones de v0.8. Se conservaron medidas, filtro, desplazamiento, posiciones y último encastre. Un temporizador al reanudar incluso ante close duplicado, ninguno en pausa o al ganar. Pendiente prueba física del usuario.
+
+## Preparación de recursos — 2026-12-30 (v0.8.1 Alpha sin cambios)
+
+- Creados `assets/puzzles/image_002.webp` a `image_025.webp` a partir de 24 JPEG cuadrados de 2048 px, sin recorte y con calidad del 90 %. Correspondencias y títulos sugeridos en `catalogo_puzzles.md`, con cinco imágenes por categoría.
+- Verificados formato WebP, decodificación completa y dimensiones de 1024 × 1024 en los 25 archivos. SHA-256 sin cambios en los 24 JPEG y en `image_001.webp`. Sin integración en el juego ni ZIP de revisión.
