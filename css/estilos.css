@@ -1,4 +1,4 @@
-/* Version: v0.5 Alpha */
+/* Version: v0.6.1 Alpha */
 * { box-sizing: border-box; }
 
 body {
@@ -13,7 +13,7 @@ main {
   --lado: min(27vw, (96vw - var(--alto)) / 2, 54dvh);
   --radio: calc(var(--alto) * .025);
   display: grid;
-  grid-template-columns: var(--lado) var(--alto) var(--lado);
+  grid-template-columns: calc(var(--lado) * .85) var(--alto) calc(var(--lado) * 1.15);
   grid-template-rows: var(--alto);
   place-content: center;
   gap: 1.35vw;
@@ -31,7 +31,10 @@ main {
   box-shadow: 0 8px 22px #090f1966, inset 0 0 18px #14213344;
 }
 
-h1, h2, button {
+.controles { padding-inline: min(.8vw, 2.8dvh); }
+.bandeja { padding-inline: min(.6vw, 1.4dvh); }
+
+h1, button {
   margin: 0;
   display: flex;
   justify-content: center;
@@ -164,7 +167,6 @@ button svg { color: #c1d2e2; }
   filter: drop-shadow(0 1px 1px #13223280);
 }
 .bandeja > button { font-size: min(8.25cqw, 3.15cqh); }
-h2 { margin: 2.9cqh 0 1.8cqh; font-size: min(9cqw, 3.4cqh); }
 
 .filtro {
   display: grid;
@@ -172,7 +174,7 @@ h2 { margin: 2.9cqh 0 1.8cqh; font-size: min(9cqw, 3.4cqh); }
   background: #131f30;
   border-radius: 1.3cqh;
   padding: .45cqh;
-  margin-bottom: 2cqh;
+  margin-block: 1.5cqh 2cqh;
 }
 
 .filtro button {
@@ -270,7 +272,8 @@ h2 { margin: 2.9cqh 0 1.8cqh; font-size: min(9cqw, 3.4cqh); }
 .piezas {
   --columnas: 3; /* Cantidad de piezas por fila. */
   --tamano-pieza: 100%; /* Porcentaje de la celda, hasta el 100% sin solaparse. */
-  --fila: 22cqh; /* Altura de cada fila respecto de la ventana de la banda. */
+  /* Cuatro filas en pantallas convencionales y tres si la cinta es ancha. */
+  --fila: clamp(22cqh, calc(100cqw / var(--columnas)), 29.33cqh);
   display: grid;
   overflow: clip;
   grid-template-columns: repeat(var(--columnas), minmax(0, 1fr));

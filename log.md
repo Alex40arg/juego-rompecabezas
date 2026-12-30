@@ -60,3 +60,10 @@
 - Modificados index.html, juego.html (versión), css/pantallas.css, js/navegacion.js, js/maqueta.js y log.md. Sin altas ni bajas funcionales. Se reutilizan los cálculos por grilla, la cinta de tres columnas y los tiempos de escala, encastre y destello de 350, 150 y 250 ms.
 - Sintaxis correcta, 13/13 pruebas de Node y seis casos de apertura predeterminada. En navegador integrado por HTTP local, 12 victorias con eventos y reloj simulados en 1366 × 610, 1366 × 768, 1600 × 900 y 1920 × 1080. Verificados reinicio, contornos, rueda, reordenamiento, devolución, tolerancia, esquinas, bordes, interior y progreso. Desvío de agarre inferior a 0,01 px en las muestras. Reducción al tablero comprobada con miniaturas ampliadas solo durante una prueba adicional.
 - Arrastre directo en Difícil. Con reloj real, la prueba automática completó Fácil y agotó la espera de la rueda en Normal en segundo plano. Pendientes la valoración con mouse físico y la apertura directa por file://.
+
+## v0.6.1 Alpha — 2026-12-30
+
+- Panel izquierdo un 15 % más angosto y espacio transferido al derecho. Tablero desplazado a la izquierda con el mismo lado. «Piezas sueltas» se conserva como nombre accesible. Cinta más alta con tres columnas y altura de fila adaptable.
+- Modificados juego.html, css/estilos.css y log.md. Sin altas ni bajas funcionales. JavaScript idéntico a v0.6, incluidos geometría, encastre y tiempos. Rodillos y máscara sin cambios.
+- 13/13 pruebas de Node. Comparación con v0.6 por HTTP local en el navegador integrado. Fácil, Normal y Difícil en 1920 × 1080, 1366 × 768, 1366 × 610, 1600 × 900, 1280 × 720 y 1024 × 768. Tablero cuadrado, sin scroll general, superposición de siluetas ni desbordes de controles. Arrastre al tablero y rueda probados en Normal a 1280 × 720.
+- Lado base en la cinta antes y después, en px, para las tres primeras resoluciones respectivamente: 66,3 a 85,2, 47,0 a 60,5 y 56,8 a 70,0. Con tres columnas se alcanza el 52 %, 52 % y 76 % del lado en el tablero de Normal. Pendiente valoración visual en equipo físico.
