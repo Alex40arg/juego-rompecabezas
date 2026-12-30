@@ -1,12 +1,13 @@
-<!-- Version: v0.6 Alpha -->
+<!-- Version: v0.9 Alpha -->
 <!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rompecabezas</title>
-  <link rel="stylesheet" href="css/pantallas.css">
-  <script defer src="js/navegacion.js"></script>
+  <link rel="stylesheet" href="css/pantallas.css?v=0.9">
+  <script defer src="js/catalogo.js"></script>
+  <script defer src="js/navegacion.js?v=0.9"></script>
 </head>
 <body>
   <main>
@@ -33,23 +34,23 @@
     </section>
 
     <section hidden id="seleccion" aria-labelledby="nueva">
-      <h1 id="nueva" tabindex="-1">Nueva partida</h1>
-      <div class="galeria">
-        <img src="assets/puzzles/image_001.webp" alt="Pueblo costero con barcas en el puerto">
-        <div>
-          <button class="categorias" disabled>Todas las categorías <span aria-hidden="true">⌄</span></button>
-          <fieldset>
-            <legend>Dificultad</legend>
-            <div class="tamanos">
-              <label><input type="radio" name="piezas" value="16"><span>Fácil<br>16 piezas</span></label>
-              <label><input type="radio" name="piezas" value="36" checked><span>Normal<br>36 piezas</span></label>
-              <label><input type="radio" name="piezas" value="64"><span>Difícil<br>64 piezas</span></label>
-            </div>
-          </fieldset>
-          <button class="principal" data-ir="juego">Jugar</button>
-        </div>
-      </div>
-      <button data-ir="menu">Volver al menú</button>
+      <header>
+        <h1 id="nueva" tabindex="-1">Nueva partida</h1>
+        <div class="categorias" role="group" aria-label="Categorías"></div>
+      </header>
+      <div class="galeria" role="group" aria-label="Rompecabezas"></div>
+      <footer>
+        <button data-ir="menu">Volver al menú</button>
+        <fieldset>
+          <legend>Dificultad</legend>
+          <div class="tamanos">
+            <label><input type="radio" name="piezas" value="16"><span>Fácil · 16 piezas</span></label>
+            <label><input type="radio" name="piezas" value="36" checked><span>Normal · 36 piezas</span></label>
+            <label><input type="radio" name="piezas" value="64"><span>Difícil · 64 piezas</span></label>
+          </div>
+        </fieldset>
+        <button class="principal" data-ir="juego">Jugar</button>
+      </footer>
     </section>
 
     <section hidden id="configuracion" aria-labelledby="opciones">

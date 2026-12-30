@@ -101,3 +101,11 @@
 
 - Creados `assets/puzzles/image_002.webp` a `image_025.webp` a partir de 24 JPEG cuadrados de 2048 px, sin recorte y con calidad del 90 %. Correspondencias y títulos sugeridos en `catalogo_puzzles.md`, con cinco imágenes por categoría.
 - Verificados formato WebP, decodificación completa y dimensiones de 1024 × 1024 en los 25 archivos. SHA-256 sin cambios en los 24 JPEG y en `image_001.webp`. Sin integración en el juego ni ZIP de revisión.
+
+## v0.9 Alpha — 2026-12-30
+
+- Nueva partida muestra 25 WebP en cinco columnas, con títulos abreviados, contorno turquesa, desplazamiento interno, cinco categorías y Todas. Si el filtro oculta la selección, se marca la primera imagen visible.
+- Catálogo independiente sin fetch basado en catalogo_puzzles.md. La partida valida imagen y piezas por separado. Si un parámetro falta, se repite o es inválido, se usa la primera imagen o Normal (36) para ese parámetro. Motor, piezas y referencia comparten la ruta elegida.
+- Creado js/catalogo.js. Modificados index.html, juego.html, css/pantallas.css, js/navegacion.js, js/maqueta.js y log.md. Sin eliminaciones. Recursos y mecánicas intactos.
+- Sintaxis correcta y 13/13 pruebas de Node. Navegador integrado por HTTP local en 1366 × 610, 1366 × 768 y 1920 × 1080. Verificados filtros, miniaturas cuadradas, títulos, controles fijos y ausencia de scroll general. Corregidos el solapamiento de filas y la selección al cambiar de categoría.
+- 75 inicios automatizados con referencia y cantidad correctas, cinco casos de parámetros, filtro de bordes, rueda simulada, pausa, reloj y encastre directo en Fácil. El navegador integrado bloquea file://. Pendientes apertura directa y valoración con mouse físico.

@@ -1,10 +1,13 @@
-// Version: v0.8.1 Alpha
-const cantidades = new URLSearchParams(location.search).getAll("piezas");
+// Version: v0.9 Alpha
+const parametros = new URLSearchParams(location.search);
+const ids = parametros.getAll("imagen");
+const seleccionada = catalogo.find(p => ids.length === 1 && p.id === ids[0]) ?? catalogo[0];
+const cantidades = parametros.getAll("piezas");
 const lado = cantidades.length === 1 && ["16", "36", "64"].includes(cantidades[0])
   ? Math.sqrt(Number(cantidades[0])) : 6;
 
 const DEMO = {
-  imagen: { src: "assets/puzzles/image_001.webp", width: 1024, height: 1024 },
+  imagen: { src: seleccionada.ruta, width: 1024, height: 1024 },
   filas: lado,
   columnas: lado,
   semilla: 20261223,
@@ -55,7 +58,9 @@ function dibujarTablero({ imagen, piezas }, colocadas, sueltas) {
 function prepararReferencia({ imagen }) {
   const boton = document.querySelector("#referencia");
   const dialogo = document.querySelector("#imagen");
-  dialogo.querySelector("img").src = imagen.src;
+  const referencia = dialogo.querySelector("img");
+  referencia.src = imagen.src;
+  referencia.alt = seleccionada.titulo;
   boton.addEventListener("click", () => {
     if (!document.querySelector(".moviendo, .arrastrando")) dialogo.showModal();
   });
