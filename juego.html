@@ -1,4 +1,4 @@
-<!-- Version: v0.6.1 Alpha -->
+<!-- Version: v0.7 Alpha -->
 <!doctype html>
 <html lang="es">
 <head>
@@ -55,21 +55,29 @@
     </div>
 
     <section class="panel bandeja" aria-label="Piezas sueltas">
-      <button disabled>Imagen de referencia</button>
+      <button id="referencia" aria-expanded="false" aria-controls="miniatura">Imagen de referencia</button>
+      <div id="miniatura" inert>
+        <button aria-label="Ampliar imagen de referencia" aria-haspopup="dialog"><img alt=""></button>
+      </div>
       <div class="filtro">
-        <button disabled aria-pressed="true">Todas</button>
-        <button disabled aria-pressed="false">Bordes y esquinas</button>
+        <button aria-pressed="true">Todas</button>
+        <button aria-pressed="false">Bordes y esquinas</button>
       </div>
       <div class="cinta" role="group">
         <div class="rodillo"></div>
         <div class="banda">
           <div class="ventana">
             <div class="piezas" aria-hidden="true"></div>
+            <div class="sin-bordes" role="status"></div>
           </div>
         </div>
         <div class="rodillo"></div>
       </div>
     </section>
   </main>
+  <dialog aria-label="Imagen de referencia">
+    <form method="dialog"><button>Cerrar</button></form>
+    <img alt="Imagen completa del rompecabezas">
+  </dialog>
 </body>
 </html>

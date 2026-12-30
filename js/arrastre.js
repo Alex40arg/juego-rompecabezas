@@ -1,4 +1,4 @@
-// Version: v0.4.1 Alpha
+// Version: v0.7 Alpha
 const DURACION_ESCALA_MS = 350;
 const DURACION_ENCASTRE_MS = 150;
 
@@ -89,6 +89,7 @@ function iniciarArrastre(superficie, cinta, puzzle, alEncastrar) {
     const agarre = { x: punto.x - caja.x, y: punto.y - caja.y };
     const reserva = document.createElement("div");
     reserva.className = "reserva";
+    reserva.classList.toggle("borde", pieza.classList.contains("borde"));
     const enCinta = pieza.parentNode === cinta.lista;
     mano = { pieza, caja, agarre, x, y, reserva, id: evento.pointerId, escala: matriz.a,
       area: enCinta ? cinta.elemento : tablero, fin: 0 };
@@ -158,7 +159,8 @@ function iniciarArrastre(superficie, cinta, puzzle, alEncastrar) {
     const { pieza, reserva, caja, agarre, x, y } = m;
     // Seguir la reserva aunque el usuario mueva la rueda durante el retorno.
     animar(pieza, t => {
-      if (t === 1) {
+      // Una devolución interior puede quedar oculta incluso a mitad del retorno.
+      if (t === 1 || !reserva.getClientRects().length) {
         pieza.removeAttribute("style");
         reserva.replaceWith(pieza);
         return;

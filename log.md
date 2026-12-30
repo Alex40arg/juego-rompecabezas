@@ -67,3 +67,11 @@
 - Modificados juego.html, css/estilos.css y log.md. Sin altas ni bajas funcionales. JavaScript idéntico a v0.6, incluidos geometría, encastre y tiempos. Rodillos y máscara sin cambios.
 - 13/13 pruebas de Node. Comparación con v0.6 por HTTP local en el navegador integrado. Fácil, Normal y Difícil en 1920 × 1080, 1366 × 768, 1366 × 610, 1600 × 900, 1280 × 720 y 1024 × 768. Tablero cuadrado, sin scroll general, superposición de siluetas ni desbordes de controles. Arrastre al tablero y rueda probados en Normal a 1280 × 720.
 - Lado base en la cinta antes y después, en px, para las tres primeras resoluciones respectivamente: 66,3 a 85,2, 47,0 a 60,5 y 56,8 a 70,0. Con tres columnas se alcanza el 52 %, 52 % y 76 % del lado en el tablero de Normal. Pendiente valoración visual en equipo físico.
+
+## v0.7 Alpha — 2026-12-30
+
+- Referencia inicialmente oculta, miniatura cuadrada con transición de 280 ms e imagen de la partida en diálogo modal con Cerrar y Escape. La altura de fila se calcula con el espacio original del panel para conservar el tamaño de las piezas.
+- Filtros por fila y columna del motor sobre una única lista. Las reservas de arrastre siguen el filtro. Se conservan los interiores devueltos y se avisa al agotar los bordes.
+- Modificados juego.html, css/estilos.css, js/maqueta.js, js/cinta.js, js/arrastre.js y log.md. Sin altas ni bajas funcionales. Motor y tiempos de arrastre, encastre y destello intactos.
+- Sintaxis correcta y 13/13 pruebas de Node. Navegador integrado por HTTP local con eventos y reloj simulados en 16, 36 y 64 piezas a 1366 × 610, 1366 × 768 y 1920 × 1080. Verificados tamaño constante, restauración de la cinta, modal, filtros repetidos, orden, rueda, máscara, devoluciones, encastre de todos los bordes y nodos únicos. Diferencia inicial máxima de 0,032 px respecto de v0.6.1 en las medidas comparadas.
+- En segundo plano algunas lecturas anticiparon el fin de las animaciones. Se comprobó además con tiempo real la apertura y restauración en Difícil y el cierre con Escape en Normal. Pendientes valoración visual y prueba con mouse físico.

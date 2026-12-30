@@ -1,4 +1,4 @@
-// Version: v0.6 Alpha
+// Version: v0.7 Alpha
 const cantidades = new URLSearchParams(location.search).getAll("piezas");
 const lado = cantidades.length === 1 && ["16", "36", "64"].includes(cantidades[0])
   ? Math.sqrt(Number(cantidades[0])) : 6;
@@ -52,12 +52,29 @@ function dibujarTablero({ imagen, piezas }, colocadas, sueltas) {
   for (const arista of aristas) huecos.append(svg("path", { d: PuzzleEngine.trazarArista(arista) }));
 }
 
-function dibujarCinta({ ancho, alto }, sueltas) {
+function prepararReferencia({ imagen }) {
+  const boton = document.querySelector("#referencia");
+  const miniatura = document.querySelector("#miniatura");
+  const dialogo = document.querySelector("dialog");
+  miniatura.querySelector("img").src = dialogo.querySelector("img").src = imagen.src;
+  boton.addEventListener("click", () => {
+    miniatura.inert = !miniatura.inert;
+    boton.setAttribute("aria-expanded", String(!miniatura.inert));
+  });
+  miniatura.querySelector("button").addEventListener("click", () => {
+    if (!document.querySelector(".moviendo, .arrastrando")) dialogo.showModal();
+  });
+}
+
+function dibujarCinta({ ancho, alto, filas, columnas }, sueltas) {
   const banda = document.querySelector(".piezas");
   const margen = .26 * Math.min(ancho, alto);
-  for (const { id, destino } of sueltas) {
+  for (const { id, destino, fila, columna } of sueltas) {
     const viewBox = [destino.x - margen, destino.y - margen, ancho + 2 * margen, alto + 2 * margen];
     const pieza = svg("svg", { "data-pieza": id, viewBox: viewBox.join(" ") });
+    if (!fila || !columna || fila === filas - 1 || columna === columnas - 1) {
+      pieza.classList.add("borde");
+    }
     pieza.append(svg("use", { href: "#" + id }));
     banda.append(pieza);
   }
@@ -103,6 +120,7 @@ const puzzle = PuzzleEngine.generar(DEMO.imagen, DEMO.filas, DEMO.columnas, DEMO
 const { colocadas, sueltas } = distribuir(puzzle.piezas, DEMO.estado, DEMO.semilla);
 const pendientes = new Map(sueltas.map(p => [p.id, p]));
 dibujarTablero(puzzle, colocadas, sueltas);
+prepararReferencia(puzzle);
 dibujarCinta(puzzle, sueltas);
 actualizarProgreso();
 

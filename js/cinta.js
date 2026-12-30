@@ -1,4 +1,4 @@
-// Version: v0.4.1 Alpha
+// Version: v0.7 Alpha
 function iniciarCinta(bandeja, ventana) {
   const lista = ventana.querySelector(".piezas");
   const cinta = ventana.closest(".cinta");
@@ -69,8 +69,27 @@ function iniciarCinta(bandeja, ventana) {
   ventana.addEventListener("pointercancel", soltar);
   ventana.addEventListener("lostpointercapture", soltar);
 
+  const filtros = bandeja.querySelectorAll(".filtro button");
+  const aviso = ventana.querySelector(".sin-bordes");
+  function visibles() {
+    return Array.from(lista.children).filter(nodo =>
+      !lista.classList.contains("solo-bordes") || nodo.classList.contains("borde"));
+  }
+
+  filtros.forEach(boton => boton.addEventListener("click", () => {
+    if (boton.getAttribute("aria-pressed") === "true") return;
+    detener();
+    for (const nodo of lista.children) nodo.getAnimations().forEach(a => a.cancel());
+    for (const filtro of filtros) filtro.setAttribute("aria-pressed", String(filtro === boton));
+    lista.classList.toggle("solo-bordes", boton === filtros[1]);
+    destino = ventana.scrollTop;
+    describir();
+  }));
+
   function describir() {
-    const cantidad = lista.childElementCount;
+    const cantidad = visibles().length;
+    aviso.textContent = !cantidad && lista.classList.contains("solo-bordes")
+      ? "No quedan bordes ni esquinas en la cinta." : "";
     cinta.setAttribute("aria-label", cantidad
       ? `${cantidad} piezas sueltas. Usá la rueda o arrastrá la banda entre las piezas.`
       : "Sin piezas sueltas");
@@ -94,7 +113,7 @@ function iniciarCinta(bandeja, ventana) {
     const primera = Math.max(0, Math.ceil((r.top - celda.y) / celda.alto - .5));
     const ultima = Math.floor((r.bottom - celda.y) / celda.alto - .5);
     const fila = Math.max(primera, Math.min(ultima, Math.floor((y - celda.y) / celda.alto)));
-    return Math.min(lista.childElementCount, fila * celda.columnas + columna);
+    return fila * celda.columnas + columna;
   }
 
   function escala(caja) {
@@ -105,16 +124,16 @@ function iniciarCinta(bandeja, ventana) {
   // La lista del DOM conserva el orden. Cada reserva ocupa el lugar de una sola pieza.
   function reordenar(reserva, posicion) {
     detener();
-    const antes = new Map(Array.from(lista.children, nodo => [nodo, nodo.getBoundingClientRect()]));
+    const antes = new Map(visibles().map(nodo => [nodo, nodo.getBoundingClientRect()]));
     const desplazamiento = ventana.scrollTop;
     reserva.remove();
-    if (posicion !== null) lista.insertBefore(reserva, lista.children[posicion] || null);
+    if (posicion !== null) lista.insertBefore(reserva, visibles()[posicion] || null);
     ventana.scrollTop = desplazamiento;
     destino = ventana.scrollTop;
     describir();
 
     const { ancho } = medir();
-    const piezas = Array.from(lista.querySelectorAll("[data-pieza]"));
+    const piezas = visibles().filter(nodo => nodo.hasAttribute("data-pieza"));
     for (const pieza of piezas) pieza.getAnimations().forEach(a => a.cancel());
     const despues = new Map(piezas.map(pieza => [pieza, pieza.getBoundingClientRect()]));
     for (const [pieza, actual] of despues) {
