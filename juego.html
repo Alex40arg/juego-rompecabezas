@@ -1,17 +1,17 @@
-<!-- Version: v0.9 Alpha -->
+<!-- Version: v0.10 Alpha -->
 <!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Partida · Rompecabezas</title>
-  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/estilos.css?v=0.10">
   <script defer src="js/catalogo.js"></script>
   <script defer src="js/puzzle-engine.js"></script>
   <script defer src="js/cinta.js"></script>
   <script defer src="js/arrastre.js"></script>
-  <script defer src="js/maqueta.js?v=0.9"></script>
-  <script defer src="js/navegacion.js?v=0.9"></script>
+  <script defer src="js/navegacion.js?v=0.10"></script>
+  <script defer src="js/maqueta.js?v=0.10"></script>
 </head>
 <body>
   <main>
@@ -28,7 +28,7 @@
         </div>
       </div>
       <div class="acciones">
-        <button disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12Q12-4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="3"/></svg>Mostrar guía</button>
+        <button id="alternar-guia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12Q12-4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>Mostrar guía</span></button>
         <button disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v.2"/></svg>Ayuda</button>
         <button id="pausa" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3" d="M8 5v14m8-14v14"/></svg>Pausa</button>
         <button disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h13l5 5v13H3ZM7 3v6h8V3M7 21v-8h10v8"/></svg>Guardar partida</button>
@@ -45,6 +45,7 @@
           </pattern>
           <clipPath id="recorte"><path/></clipPath>
         </defs>
+        <use class="marca-agua" href="#original"/>
         <g class="huecos"></g>
         <g class="colocadas">
           <use href="#original" clip-path="url(#recorte)"/>

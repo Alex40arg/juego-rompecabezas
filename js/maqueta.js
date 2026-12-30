@@ -1,4 +1,4 @@
-// Version: v0.9 Alpha
+// Version: v0.10 Alpha
 const parametros = new URLSearchParams(location.search);
 const ids = parametros.getAll("imagen");
 const seleccionada = catalogo.find(p => ids.length === 1 && p.id === ids[0]) ?? catalogo[0];
@@ -51,8 +51,17 @@ function dibujarTablero({ imagen, piezas }, colocadas, sueltas) {
   }
 
   const huecos = tablero.querySelector(".huecos");
+  if (!ayudas.contornos) {
+    huecos.append(svg("rect", { width: imagen.width, height: imagen.height }));
+    return;
+  }
   const aristas = new Set(sueltas.flatMap(p => p.lados.map(lado => lado.arista)));
   for (const arista of aristas) huecos.append(svg("path", { d: PuzzleEngine.trazarArista(arista) }));
+}
+
+function mostrarGuia(visible) {
+  document.querySelector(".marca-agua").classList.toggle("visible", visible);
+  document.querySelector("#alternar-guia span").textContent = visible ? "Ocultar guía" : "Mostrar guía";
 }
 
 function prepararReferencia({ imagen }) {
@@ -157,6 +166,9 @@ function actualizarProgreso() {
   document.querySelector(".progreso").style.setProperty("--avance", (100 * cantidad / piezas.length) + "%");
   if (cantidad === piezas.length) {
     cronometro.finalizar();
+    mostrarGuia(false);
+    tablero.querySelector(".marca-agua").setAttribute("display", "none");
+    document.querySelector("#alternar-guia").disabled = true;
     tablero.querySelector(".huecos").setAttribute("display", "none");
     tablero.querySelector(".contornos").setAttribute("display", "none");
     document.querySelector("#felicitacion").textContent = "¡Felicitaciones!";
@@ -186,6 +198,10 @@ const puzzle = PuzzleEngine.generar(DEMO.imagen, DEMO.filas, DEMO.columnas, DEMO
 const { colocadas, sueltas } = distribuir(puzzle.piezas, DEMO.estado, DEMO.semilla);
 const pendientes = new Map(sueltas.map(p => [p.id, p]));
 dibujarTablero(puzzle, colocadas, sueltas);
+mostrarGuia(ayudas.guiaInicial);
+document.querySelector("#alternar-guia").addEventListener("click", () => {
+  mostrarGuia(!document.querySelector(".marca-agua").classList.contains("visible"));
+});
 prepararReferencia(puzzle);
 dibujarCinta(puzzle, sueltas);
 

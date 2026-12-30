@@ -1,13 +1,13 @@
-<!-- Version: v0.9 Alpha -->
+<!-- Version: v0.10 Alpha -->
 <!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rompecabezas</title>
-  <link rel="stylesheet" href="css/pantallas.css?v=0.9">
+  <link rel="stylesheet" href="css/pantallas.css?v=0.10">
   <script defer src="js/catalogo.js"></script>
-  <script defer src="js/navegacion.js?v=0.9"></script>
+  <script defer src="js/navegacion.js?v=0.10"></script>
 </head>
 <body>
   <main>
@@ -55,13 +55,13 @@
 
     <section hidden id="configuracion" aria-labelledby="opciones">
       <h1 id="opciones" tabindex="-1">Configuración</h1>
-      <p>Estas opciones estarán disponibles próximamente.</p>
-      <ul>
-        <li>Modo de encastre</li>
-        <li>Tipo de tablero</li>
-        <li>Ayudas</li>
-        <li>Sonidos y música</li>
-      </ul>
+      <label>Mostrar contornos de las piezas
+        <input type="checkbox" role="switch" id="contornos" checked>
+      </label>
+      <label>Mostrar marca de agua al iniciar la partida
+        <input type="checkbox" role="switch" id="guiaInicial">
+      </label>
+      <p>Próximamente habrá opciones de encastre, tablero, sonidos y música.</p>
       <button data-ir="menu">Volver al menú</button>
     </section>
 

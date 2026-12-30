@@ -1,9 +1,51 @@
-// Version: v0.9 Alpha
-(() => {
+// Version: v0.10 Alpha
+const ayudas = (() => {
   const menu = document.getElementById("menu");
+  const clave = "rompecabezas.ayudas";
+  const preferencias = { contornos: true, guiaInicial: false };
+  let pasarPorURL = location.protocol === "file:";
+  const temporal = new URLSearchParams(location.search).get("ayudas");
+  if (/^[01]{2}$/.test(temporal)) {
+    preferencias.contornos = temporal[0] === "1";
+    preferencias.guiaInicial = temporal[1] === "1";
+    pasarPorURL = true;
+  } else {
+    try {
+      const guardadas = JSON.parse(localStorage.getItem(clave));
+      for (const nombre of Object.keys(preferencias)) {
+        if (typeof guardadas?.[nombre] === "boolean") preferencias[nombre] = guardadas[nombre];
+      }
+    } catch {
+      pasarPorURL = true;
+    }
+  }
+
+  // Sin almacenamiento compartido, conservar ambas opciones al cambiar de documento.
+  function navegar(pagina, valores = {}) {
+    const consulta = new URLSearchParams(valores);
+    if (pasarPorURL) {
+      consulta.set("ayudas", Number(preferencias.contornos) + "" + Number(preferencias.guiaInicial));
+    }
+    location.replace(pagina + (consulta.size ? "?" + consulta : ""));
+  }
+
   let origen;
 
   if (menu) {
+    for (const nombre of Object.keys(preferencias)) {
+      const interruptor = document.getElementById(nombre);
+      interruptor.checked = preferencias[nombre];
+      interruptor.addEventListener("change", () => {
+        preferencias[nombre] = interruptor.checked;
+        try {
+          localStorage.setItem(clave, JSON.stringify(preferencias));
+          pasarPorURL = location.protocol === "file:";
+        } catch {
+          pasarPorURL = true;
+        }
+      });
+    }
+
     const filtros = document.querySelector(".categorias");
     const galeria = document.querySelector(".galeria");
 
@@ -50,13 +92,13 @@
       const destino = boton.dataset.ir;
       // Cada partida tiene su propio documento y sus propios eventos de arrastre.
       if (!menu) {
-        location.replace("index.html");
+        navegar("index.html");
         return;
       }
       if (destino === "juego") {
         const piezas = document.querySelector('input[name="piezas"]:checked').value;
         const imagen = document.querySelector('.galeria [aria-pressed="true"]').dataset.imagen;
-        location.replace("juego.html?" + new URLSearchParams({ imagen, piezas }));
+        navegar("juego.html", { imagen, piezas });
         return;
       }
 
@@ -68,4 +110,5 @@
       (pantalla === menu ? origen : pantalla.querySelector("h1")).focus();
     });
   }
+  return preferencias;
 })();

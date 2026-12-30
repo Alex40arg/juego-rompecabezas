@@ -1,4 +1,4 @@
-/* Version: v0.8 Alpha */
+/* Version: v0.10 Alpha */
 * { box-sizing: border-box; }
 
 body {
@@ -128,6 +128,7 @@ button svg { color: #c1d2e2; }
 .acciones button:enabled:hover { background: #405c70; }
 
 .tablero {
+  --opacidad-guia: 20%;
   user-select: none;
   aspect-ratio: 1;
   width: 100%;
@@ -140,6 +141,18 @@ button svg { color: #c1d2e2; }
 
 .tablero > svg { display: block; width: 100%; height: 100%; }
 .tablero svg { overflow: visible; }
+.marca-agua {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms ease;
+}
+.marca-agua.visible { opacity: var(--opacidad-guia); }
+.huecos rect {
+  stroke-dasharray: none;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
 .huecos {
   fill: none;
   stroke: #bdb39f;

@@ -109,3 +109,11 @@
 - Creado js/catalogo.js. Modificados index.html, juego.html, css/pantallas.css, js/navegacion.js, js/maqueta.js y log.md. Sin eliminaciones. Recursos y mecánicas intactos.
 - Sintaxis correcta y 13/13 pruebas de Node. Navegador integrado por HTTP local en 1366 × 610, 1366 × 768 y 1920 × 1080. Verificados filtros, miniaturas cuadradas, títulos, controles fijos y ausencia de scroll general. Corregidos el solapamiento de filas y la selección al cambiar de categoría.
 - 75 inicios automatizados con referencia y cantidad correctas, cinco casos de parámetros, filtro de bordes, rueda simulada, pausa, reloj y encastre directo en Fácil. El navegador integrado bloquea file://. Pendientes apertura directa y valoración con mouse físico.
+
+## v0.10 Alpha — 2026-12-30
+
+- Dos interruptores con preferencias en localStorage. Contornos activos y marca de agua inactiva por defecto. Si el almacenamiento falla o se usa file://, la URL conserva las opciones entre pantallas. El botón de guía solo afecta a la partida actual.
+- La guía reutiliza la imagen SVG bajo el troquelado y las piezas, con --opacidad-guia al 20 % y transición de 280 ms. Sin troquelado se dibuja un perímetro continuo de 1 px. La pausa oculta el tablero y la victoria retira las ayudas.
+- Modificados index.html, juego.html, css/pantallas.css, css/estilos.css, js/navegacion.js, js/maqueta.js y log.md. Sin altas ni bajas funcionales. Motor, arrastre, encastre, cinta y transiciones previas intactos.
+- Sintaxis correcta y 13/13 pruebas de Node. Navegador integrado por HTTP local, 12 victorias con eventos simulados (cuatro combinaciones por 16, 36 y 64 piezas). Verificados alineación, alternancia, pausa, reanudación, contornos colocados, final, preferencias, JSON dañado y almacenamiento bloqueado.
+- 96 comprobaciones de diseño sin scroll general en 1366 × 610 y 768, 1600 × 750 y 900, 1920 × 930 y 1080, 1280 × 720 y 1024 × 768. Ventana y pantalla completa simuladas por tamaño. Pendientes F11 y mouse físicos, apertura por file:// y valoración visual del usuario.
