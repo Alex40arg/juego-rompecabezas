@@ -75,3 +75,9 @@
 - Modificados juego.html, css/estilos.css, js/maqueta.js, js/cinta.js, js/arrastre.js y log.md. Sin altas ni bajas funcionales. Motor y tiempos de arrastre, encastre y destello intactos.
 - Sintaxis correcta y 13/13 pruebas de Node. Navegador integrado por HTTP local con eventos y reloj simulados en 16, 36 y 64 piezas a 1366 × 610, 1366 × 768 y 1920 × 1080. Verificados tamaño constante, restauración de la cinta, modal, filtros repetidos, orden, rueda, máscara, devoluciones, encastre de todos los bordes y nodos únicos. Diferencia inicial máxima de 0,032 px respecto de v0.6.1 en las medidas comparadas.
 - En segundo plano algunas lecturas anticiparon el fin de las animaciones. Se comprobó además con tiempo real la apertura y restauración en Difícil y el cierre con Escape en Normal. Pendientes valoración visual y prueba con mouse físico.
+
+## v0.7.1 Alpha — 2026-12-30
+
+- «Imagen de referencia» abre directamente el diálogo existente. Eliminada la miniatura y su código. Cerrar y Escape devuelven el foco al botón sin desplazar la vista. La cinta conserva su altura máxima. El filtro, probado satisfactoriamente por el usuario, permanece intacto.
+- Modificados juego.html, css/estilos.css, js/maqueta.js y log.md. Sin altas ni bajas funcionales. Antes de editar se confirmó la integridad de v0.7 frente al ZIP y el estado limpio de Git tras recuperar el amend.
+- Sintaxis correcta y 13/13 pruebas de Node. En navegador integrado por HTTP local, 36 ciclos automatizados con ambos filtros, 16, 36 y 64 piezas a 1366 × 610, 1366 × 768 y 1920 × 1080. Medidas y orden iniciales idénticos a v0.7. Se conservaron tamaño, orden, desplazamiento y selección durante la consulta. Foco comprobado con Cerrar y, en Difícil, con Escape. Sin errores de consola.

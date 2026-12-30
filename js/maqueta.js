@@ -1,4 +1,4 @@
-// Version: v0.7 Alpha
+// Version: v0.7.1 Alpha
 const cantidades = new URLSearchParams(location.search).getAll("piezas");
 const lado = cantidades.length === 1 && ["16", "36", "64"].includes(cantidades[0])
   ? Math.sqrt(Number(cantidades[0])) : 6;
@@ -54,16 +54,12 @@ function dibujarTablero({ imagen, piezas }, colocadas, sueltas) {
 
 function prepararReferencia({ imagen }) {
   const boton = document.querySelector("#referencia");
-  const miniatura = document.querySelector("#miniatura");
   const dialogo = document.querySelector("dialog");
-  miniatura.querySelector("img").src = dialogo.querySelector("img").src = imagen.src;
+  dialogo.querySelector("img").src = imagen.src;
   boton.addEventListener("click", () => {
-    miniatura.inert = !miniatura.inert;
-    boton.setAttribute("aria-expanded", String(!miniatura.inert));
-  });
-  miniatura.querySelector("button").addEventListener("click", () => {
     if (!document.querySelector(".moviendo, .arrastrando")) dialogo.showModal();
   });
+  dialogo.addEventListener("close", () => boton.focus({ preventScroll: true }));
 }
 
 function dibujarCinta({ ancho, alto, filas, columnas }, sueltas) {
