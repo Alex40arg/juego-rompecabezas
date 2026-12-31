@@ -1,8 +1,11 @@
-// Version: v0.11 Alpha
+// Version: v0.12 Alpha
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
+const { readFileSync } = require("node:fs");
+const vm = require("node:vm");
 const crearGuardado = require("../js/guardado.js");
-const { generar, mezclar } = require("../js/puzzle-engine.js");
+const PuzzleEngine = require("../js/puzzle-engine.js");
+const { generar, mezclar } = PuzzleEngine;
 
 const catalogo = [{ id: "image_025" }];
 const imagen = { src: "assets/puzzles/image_025.webp", width: 1024, height: 1024 };
@@ -19,9 +22,8 @@ function entorno() {
   return { datos, almacen, guardado: crearGuardado(catalogo, () => almacen) };
 }
 
-function ejemplo(piezas = 16) {
+function ejemplo(piezas = 16, semilla = 20261223) {
   const lado = Math.sqrt(piezas);
-  const semilla = 20261223;
   const ids = mezclar(generar(imagen, lado, lado, semilla).piezas, semilla).map(p => p.id);
   const [a, b, c, ...cinta] = ids;
   return {
@@ -32,7 +34,51 @@ function ejemplo(piezas = 16) {
   };
 }
 
+// Ejecutar el arranque real hasta que empiece el dibujo, sin necesitar un DOM.
+const maqueta = new vm.Script(readFileSync(require.resolve("../js/maqueta.js"), "utf8"));
+function iniciar(cantidad, guardado, semillas, id = "") {
+  const dibujo = new Error("Inicio del dibujo");
+  const contexto = vm.createContext({
+    catalogo: [{ ...catalogo[0], ruta: imagen.src }], guardado, PuzzleEngine, URLSearchParams,
+    location: { search: "?piezas=" + cantidad, hash: id ? "#continuar=" + id : "" },
+    document: { querySelector() { throw dibujo; } },
+    crypto: {
+      getRandomValues(datos) {
+        if (datos instanceof Uint8Array) return datos.fill(10);
+        assert.ok(datos instanceof Uint32Array);
+        assert.equal(datos.length, 1);
+        assert.ok(semillas.length, "Solicitud de semilla inesperada");
+        return datos.fill(semillas.shift());
+      }
+    },
+    Uint8Array, Uint32Array
+  });
+  assert.throws(() => maqueta.runInContext(contexto), error => error === dibujo);
+  return vm.runInContext("({ puzzle, sueltas })", contexto);
+}
+
 for (const cantidad of [16, 36, 64]) {
+  test(`${cantidad} piezas — renovar corte y cinta solo al empezar otra partida`, () => {
+    const { guardado } = entorno();
+    const semillas = [0, 0xffffffff];
+    const a = iniciar(cantidad, guardado, semillas);
+    const b = iniciar(cantidad, guardado, semillas);
+    assert.equal(a.puzzle.semilla, 0);
+    assert.equal(b.puzzle.semilla, 0xffffffff);
+    assert.notDeepEqual(a.puzzle.piezas.map(p => p.d), b.puzzle.piezas.map(p => p.d));
+    assert.notDeepEqual(a.sueltas.map(p => p.id), b.sueltas.map(p => p.id));
+    for (const { puzzle, sueltas } of [a, b]) {
+      assert.equal(puzzle.piezas.length, cantidad);
+      assert.deepEqual(sueltas, mezclar(puzzle.piezas, puzzle.semilla));
+      const partida = ejemplo(cantidad, puzzle.semilla);
+      assert.equal(guardado.guardar(partida, sinConfirmacion), "guardada");
+      const vuelta = iniciar(cantidad, guardado, semillas, partida.id);
+      assert.equal(vuelta.puzzle.semilla, puzzle.semilla);
+      assert.deepEqual(vuelta.puzzle.piezas, puzzle.piezas);
+      assert.deepEqual(guardado.leer().partida, partida);
+    }
+  });
+
   test(`${cantidad} piezas — restaurar geometría, orden, posiciones, ayudas y tiempo activo`, () => {
     const { datos, almacen, guardado } = entorno();
     const partida = ejemplo(cantidad);
@@ -41,6 +87,7 @@ for (const cantidad of [16, 36, 64]) {
     const recuperada = crearGuardado(catalogo, () => almacen).leer().partida;
     assert.deepEqual(recuperada, partida);
     const lado = Math.sqrt(cantidad);
+    assert.equal(iniciar(cantidad, guardado, [], partida.id).puzzle.semilla, 20261223);
     assert.deepEqual(generar(imagen, lado, lado, recuperada.semilla).piezas,
       generar(imagen, lado, lado, 20261223).piezas);
     assert.doesNotMatch(datos.get(clave), /<svg|webp|data:image|viewBox|arista/);
@@ -84,6 +131,7 @@ test("Rechazar datos inválidos, piezas repetidas, faltantes, ajenas o partida c
   const ids = [...p.colocadas, ...p.libres.map(l => l.id), ...p.cinta];
   for (const cambios of [
     { version: 2 }, { id: "" }, { imagen: "image_026" }, { piezas: "16" }, { semilla: 1.2 },
+    { semilla: -1 }, { semilla: 0x100000000 },
     { tiempoMs: null }, { tiempoMs: -1 }, { guia: 1 }, { contornos: "true" },
     { filtro: "otro" }, { desplazamiento: 1.01 }, { desplazamiento: -1 },
     { libres: [null, p.libres[1]] }, { libres: [{ ...p.libres[0], y: 2000 }, p.libres[1]] },

@@ -131,3 +131,10 @@
 - «Nueva partida» pide confirmación si hay una partida válida. Cancelar, cerrar o pulsar Escape conserva el progreso. Al confirmar, se comprueba que el guardado no cambió, se elimina mediante guardado.js y se verifica que esté vacío antes de deshabilitar «Continuar partida» y abrir la selección. Ante fallos de acceso o borrado se muestra un aviso y se permanece en el menú.
 - Modificados index.html, css/pantallas.css, js/navegacion.js y log.md. Sin altas ni bajas. Preferencias, módulo de guardado y pantalla de juego intactos.
 - Sintaxis correcta y 21/21 pruebas de Node. Navegador integrado por HTTP local a 1366 × 610 con datos aislados. Verificados acceso sin partida, confirmación, cancelación, cierre, Escape, preferencias, guardado manual, guardado al salir y recuperación. Simulados cambio de partida, fallo de lectura, excepción de borrado y borrado sin efecto. Sin errores de consola observados. Pendiente apertura directa por file://.
+
+## v0.12 Alpha — 2026-12-31
+
+- Cada partida nueva obtiene una semilla aleatoria de 32 bits sin signo para el troquelado y el orden inicial de la cinta. Continuar reutiliza la semilla guardada, incluido el cero. Se mantienen el formato de guardado v1, el motor, las dificultades, las ayudas y los estilos.
+- Modificados index.html, juego.html, js/maqueta.js, tests/guardado.test.js y log.md. Sin altas ni bajas de archivos funcionales.
+- Sintaxis correcta y 24/24 pruebas de Node. Verificados ambos extremos de 32 bits y el rechazo de valores fuera de rango. Las seis semillas nuevas del navegador pasaron además las pruebas de perfiles, márgenes y cobertura del motor.
+- Navegador integrado por HTTP local con reloj y puntero simulados. Nueve victorias con image_025, tres por dificultad (16, 36 y 64 piezas). En cada nivel se recuperó un guardado creado con v0.11.1 y dos nuevos con cortes y cintas diferentes. Se conservaron trazados, semilla, pieza colocada y orden restante. Pendientes mouse físico y apertura directa por file://.

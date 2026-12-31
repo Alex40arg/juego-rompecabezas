@@ -1,4 +1,4 @@
-// Version: v0.11 Alpha
+// Version: v0.12 Alpha
 const solicitud = new URLSearchParams(location.hash.slice(1)).get("continuar");
 const registrada = solicitud ? guardado.leer().partida : null;
 const recuperada = registrada?.id === solicitud ? registrada : null;
@@ -16,7 +16,7 @@ const DEMO = {
   imagen: { src: seleccionada.ruta, width: 1024, height: 1024 },
   filas: lado,
   columnas: lado,
-  semilla: recuperada?.semilla ?? 20261223,
+  semilla: recuperada?.semilla ?? crypto.getRandomValues(new Uint32Array(1))[0],
   estado: "libre" // "libre", "parcial" o "completo"
 };
 
