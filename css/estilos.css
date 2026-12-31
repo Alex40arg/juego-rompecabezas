@@ -1,4 +1,4 @@
-/* Version: v0.10 Alpha */
+/* Version: v0.11 Alpha */
 * { box-sizing: border-box; }
 
 body {
@@ -194,10 +194,15 @@ dialog::backdrop { background: #090f19cc; }
 dialog button { margin: 0 0 1.5dvh auto; padding-inline: 1em; height: 6dvh; font-size: 2.6dvh; }
 dialog img { display: block; width: min(82dvh, 85vw); max-width: 100%; }
 
-#descanso { padding: 4dvh 5dvh; }
-#descanso h2 { margin: 0 0 3dvh; font-size: 4dvh; }
+#descanso, #salida { padding: 4dvh 5dvh; }
+#descanso h2, #salida h2 { margin: 0 0 3dvh; font-size: 4dvh; }
 #descanso button { margin: auto; border-color: #62d6c4; }
-#descanso button:hover { background: #405c70; }
+#descanso button:hover, #salida button:hover { background: #405c70; }
+#salida button { width: 100%; }
+#guardar-salir { border-color: #62d6c4; }
+#guardar .exito { color: #68e0ca; }
+#guardar .error, #salida [role="alert"] { color: #ffe1ad; }
+#guardar .error { font-size: .88em; }
 
 .en-pausa .tablero,
 .en-pausa .ventana,

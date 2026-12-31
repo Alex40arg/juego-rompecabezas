@@ -117,3 +117,17 @@
 - Modificados index.html, juego.html, css/pantallas.css, css/estilos.css, js/navegacion.js, js/maqueta.js y log.md. Sin altas ni bajas funcionales. Motor, arrastre, encastre, cinta y transiciones previas intactos.
 - Sintaxis correcta y 13/13 pruebas de Node. Navegador integrado por HTTP local, 12 victorias con eventos simulados (cuatro combinaciones por 16, 36 y 64 piezas). Verificados alineación, alternancia, pausa, reanudación, contornos colocados, final, preferencias, JSON dañado y almacenamiento bloqueado.
 - 96 comprobaciones de diseño sin scroll general en 1366 × 610 y 768, 1600 × 750 y 900, 1920 × 930 y 1080, 1280 × 720 y 1024 × 768. Ventana y pantalla completa simuladas por tamaño. Pendientes F11 y mouse físicos, apertura por file:// y valoración visual del usuario.
+
+## v0.11 Alpha — 2026-12-31
+
+- Una partida manual en localStorage, con identidad independiente, confirmación de reemplazo y lectura de verificación. Continuar y recargar recuperan la imagen, dificultad, semilla, piezas fijas y libres en orden y coordenadas de imagen, cinta con desplazamiento proporcional, filtro, ayudas y tiempo activo. Se mantiene la semilla inicial 20261223.
+- Guardar se bloquea durante arrastres, devoluciones y encastres. Al volver con cambios se puede guardar y salir, salir sin guardar o cancelar. El reloj por sí solo no dispara el aviso. La victoria solo elimina el guardado propio. Se validan los datos y se informan los fallos sin impedir jugar.
+- Creados js/guardado.js y tests/guardado.test.js. Modificados index.html, juego.html, css/estilos.css, js/navegacion.js, js/maqueta.js, js/cinta.js y log.md. Sin eliminaciones. Motor, arrastre, catálogo y recursos intactos.
+- Sintaxis correcta y 21/21 pruebas de Node (13 del motor y 8 de persistencia). Navegador integrado por HTTP local con eventos y reloj simulados, recarga y cambio de 1366 × 610 a 1920 × 1080 en 16, 36 y 64 piezas. Geometría y estado recuperados, pausa y victorias sin duplicados ni pérdidas. Probados cinta vacía, bordes agotados, cambios descartados, guardado ajeno, datos dañados, cuota y acceso bloqueado.
+- Con puntero del navegador y reloj real se verificaron arrastre libre, Guardar y salir, Continuar y confirmación nativa de reemplazo. Sin errores de consola observados. Pendientes apertura por file:// y prueba con mouse físico. ZIP de revisión sin assets/.
+
+## v0.11.1 Alpha — 2026-12-31
+
+- «Nueva partida» pide confirmación si hay una partida válida. Cancelar, cerrar o pulsar Escape conserva el progreso. Al confirmar, se comprueba que el guardado no cambió, se elimina mediante guardado.js y se verifica que esté vacío antes de deshabilitar «Continuar partida» y abrir la selección. Ante fallos de acceso o borrado se muestra un aviso y se permanece en el menú.
+- Modificados index.html, css/pantallas.css, js/navegacion.js y log.md. Sin altas ni bajas. Preferencias, módulo de guardado y pantalla de juego intactos.
+- Sintaxis correcta y 21/21 pruebas de Node. Navegador integrado por HTTP local a 1366 × 610 con datos aislados. Verificados acceso sin partida, confirmación, cancelación, cierre, Escape, preferencias, guardado manual, guardado al salir y recuperación. Simulados cambio de partida, fallo de lectura, excepción de borrado y borrado sin efecto. Sin errores de consola observados. Pendiente apertura directa por file://.

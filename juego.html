@@ -1,17 +1,18 @@
-<!-- Version: v0.10 Alpha -->
+<!-- Version: v0.11 Alpha -->
 <!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Partida · Rompecabezas</title>
-  <link rel="stylesheet" href="css/estilos.css?v=0.10">
+  <link rel="stylesheet" href="css/estilos.css?v=0.11">
   <script defer src="js/catalogo.js"></script>
   <script defer src="js/puzzle-engine.js"></script>
-  <script defer src="js/cinta.js"></script>
+  <script defer src="js/cinta.js?v=0.11"></script>
   <script defer src="js/arrastre.js"></script>
-  <script defer src="js/navegacion.js?v=0.10"></script>
-  <script defer src="js/maqueta.js?v=0.10"></script>
+  <script defer src="js/guardado.js?v=0.11"></script>
+  <script defer src="js/navegacion.js?v=0.11"></script>
+  <script defer src="js/maqueta.js?v=0.11"></script>
 </head>
 <body>
   <main>
@@ -31,8 +32,8 @@
         <button id="alternar-guia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12Q12-4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>Mostrar guía</span></button>
         <button disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v.2"/></svg>Ayuda</button>
         <button id="pausa" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3" d="M8 5v14m8-14v14"/></svg>Pausa</button>
-        <button disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h13l5 5v13H3ZM7 3v6h8V3M7 21v-8h10v8"/></svg>Guardar partida</button>
-        <button data-ir="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Volver al menú</button>
+        <button id="guardar" aria-label="Guardar partida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h13l5 5v13H3ZM7 3v6h8V3M7 21v-8h10v8"/></svg><span role="status">Guardar partida</span></button>
+        <button id="volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Volver al menú</button>
       </div>
     </section>
 
@@ -81,6 +82,13 @@
   <dialog id="descanso" aria-labelledby="titulo-pausa">
     <h2 id="titulo-pausa">Partida en pausa</h2>
     <button autofocus>Continuar</button>
+  </dialog>
+  <dialog id="salida" aria-labelledby="titulo-salida">
+    <h2 id="titulo-salida">Hay cambios sin guardar</h2>
+    <button id="guardar-salir">Guardar y salir</button>
+    <button id="descartar">Salir sin guardar</button>
+    <button id="cancelar" autofocus>Cancelar</button>
+    <div role="alert"></div>
   </dialog>
 </body>
 </html>

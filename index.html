@@ -1,13 +1,14 @@
-<!-- Version: v0.10 Alpha -->
+<!-- Version: v0.11.1 Alpha -->
 <!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rompecabezas</title>
-  <link rel="stylesheet" href="css/pantallas.css?v=0.10">
+  <link rel="stylesheet" href="css/pantallas.css?v=0.11.1">
   <script defer src="js/catalogo.js"></script>
-  <script defer src="js/navegacion.js?v=0.10"></script>
+  <script defer src="js/guardado.js?v=0.11"></script>
+  <script defer src="js/navegacion.js?v=0.11.1"></script>
 </head>
 <body>
   <main>
@@ -26,10 +27,11 @@
         <h1 id="titulo">Rompecabezas</h1>
         <nav aria-label="Menú principal">
           <button class="principal" data-ir="seleccion"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3v18l15-9Z"/></svg>Nueva partida</button>
-          <button disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2"/></svg>Continuar partida</button>
+          <button id="continuar" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2"/></svg>Continuar partida</button>
           <button data-ir="configuracion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m6 0h8M3 17h9m6 0h3"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>Configuración</button>
           <button data-ir="instrucciones"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v.2"/></svg>Instrucciones</button>
         </nav>
+        <p id="aviso-partida" role="status" hidden></p>
       </div>
     </section>
 
@@ -73,9 +75,18 @@
         <li>Soltala cerca de su lugar. Si encaja, verás un destello y la pieza quedará fija.</li>
         <li>Podés mover las piezas sueltas o devolverlas a la cinta. Encajá todas las piezas para terminar.</li>
       </ol>
-      <p>Al volver al menú se pierde el avance de la partida.</p>
+      <p>Usá «Guardar partida» y retomá el juego con «Continuar partida» en este navegador. Podés guardar una partida a la vez.</p>
       <button data-ir="menu">Volver al menú</button>
     </section>
   </main>
+  <dialog id="confirmar-nueva" aria-labelledby="titulo-nueva" aria-describedby="advertencia-nueva">
+    <h2 id="titulo-nueva">¿Empezar una nueva partida?</h2>
+    <p id="advertencia-nueva">Se eliminará la partida guardada y perderás todo el progreso anterior.</p>
+    <form method="dialog">
+      <button autofocus>Cancelar</button>
+      <button type="button" id="eliminar-partida" class="principal">Eliminar y continuar</button>
+    </form>
+    <p role="alert" hidden></p>
+  </dialog>
 </body>
 </html>

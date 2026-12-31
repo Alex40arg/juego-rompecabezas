@@ -1,4 +1,4 @@
-/* Version: v0.10 Alpha */
+/* Version: v0.11.1 Alpha */
 * { box-sizing: border-box; }
 
 body {
@@ -15,7 +15,7 @@ main {
   padding: 2.5dvh 4vw;
 }
 
-section {
+section, #confirmar-nueva {
   width: min(100%, 40em);
   padding: clamp(20px, 4dvh, 48px) 5%;
   background: linear-gradient(125deg, #29384d, #202b3e);
@@ -23,6 +23,18 @@ section {
   border-radius: 1.2em;
   box-shadow: 0 12px 32px #090f1966;
 }
+
+#confirmar-nueva {
+  width: min(92vw, 26em);
+  padding: 1.5em;
+  color: inherit;
+  text-align: center;
+}
+#confirmar-nueva::backdrop { background: #090f19cc; }
+#confirmar-nueva h2 { margin: 0; font-size: 1.35em; }
+#confirmar-nueva form { display: flex; flex-wrap: wrap; gap: .75em; }
+#confirmar-nueva button { flex: 1 auto; padding-inline: .8em; }
+#confirmar-nueva [role="alert"] { color: #ffe1ad; margin-bottom: 0; }
 
 h1 {
   margin: 0;

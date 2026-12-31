@@ -1,5 +1,5 @@
-// Version: v0.7 Alpha
-function iniciarCinta(bandeja, ventana) {
+// Version: v0.11 Alpha
+function iniciarCinta(bandeja, ventana, partida) {
   const lista = ventana.querySelector(".piezas");
   const cinta = ventana.closest(".cinta");
   let destino = ventana.scrollTop;
@@ -76,7 +76,7 @@ function iniciarCinta(bandeja, ventana) {
       !lista.classList.contains("solo-bordes") || nodo.classList.contains("borde"));
   }
 
-  filtros.forEach(boton => boton.addEventListener("click", () => {
+  function filtrar(boton) {
     if (boton.getAttribute("aria-pressed") === "true") return;
     detener();
     for (const nodo of lista.children) nodo.getAnimations().forEach(a => a.cancel());
@@ -84,7 +84,17 @@ function iniciarCinta(bandeja, ventana) {
     lista.classList.toggle("solo-bordes", boton === filtros[1]);
     destino = ventana.scrollTop;
     describir();
-  }));
+  }
+  filtros.forEach(boton => boton.addEventListener("click", () => filtrar(boton)));
+
+  function estado() {
+    const recorrido = ventana.scrollHeight - ventana.clientHeight;
+    return {
+      cinta: Array.from(lista.children, nodo => nodo.dataset.pieza),
+      filtro: lista.classList.contains("solo-bordes") ? "bordes" : "todas",
+      desplazamiento: recorrido > 0 ? limitar(ventana.scrollTop) / recorrido : 0
+    };
+  }
 
   function describir() {
     const cantidad = visibles().length;
@@ -151,6 +161,12 @@ function iniciarCinta(bandeja, ventana) {
     }
   }
 
-  describir();
-  return { lista, elemento: cinta, detener, escala, indice, reordenar, enMovimiento: () => !!arrastre };
+  // El recorrido depende del filtro y del tamaño actual de la ventana.
+  if (partida?.filtro === "bordes") filtrar(filtros[1]);
+  else describir();
+  if (partida) {
+    ventana.scrollTop = partida.desplazamiento * (ventana.scrollHeight - ventana.clientHeight);
+    detener();
+  }
+  return { lista, elemento: cinta, detener, escala, indice, reordenar, estado, enMovimiento: () => !!arrastre };
 }

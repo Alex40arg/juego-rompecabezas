@@ -1,8 +1,14 @@
-// Version: v0.10 Alpha
+// Version: v0.11 Alpha
+const solicitud = new URLSearchParams(location.hash.slice(1)).get("continuar");
+const registrada = solicitud ? guardado.leer().partida : null;
+const recuperada = registrada?.id === solicitud ? registrada : null;
+// La identidad distingue partidas aunque compartan imagen, dificultad y corte.
+const idPartida = recuperada?.id ?? Array.from(crypto.getRandomValues(new Uint8Array(16)),
+  byte => byte.toString(16).padStart(2, "0")).join("");
 const parametros = new URLSearchParams(location.search);
-const ids = parametros.getAll("imagen");
+const ids = recuperada ? [recuperada.imagen] : parametros.getAll("imagen");
 const seleccionada = catalogo.find(p => ids.length === 1 && p.id === ids[0]) ?? catalogo[0];
-const cantidades = parametros.getAll("piezas");
+const cantidades = recuperada ? [String(recuperada.piezas)] : parametros.getAll("piezas");
 const lado = cantidades.length === 1 && ["16", "36", "64"].includes(cantidades[0])
   ? Math.sqrt(Number(cantidades[0])) : 6;
 
@@ -10,7 +16,7 @@ const DEMO = {
   imagen: { src: seleccionada.ruta, width: 1024, height: 1024 },
   filas: lado,
   columnas: lado,
-  semilla: 20261223,
+  semilla: recuperada?.semilla ?? 20261223,
   estado: "libre" // "libre", "parcial" o "completo"
 };
 
@@ -51,7 +57,7 @@ function dibujarTablero({ imagen, piezas }, colocadas, sueltas) {
   }
 
   const huecos = tablero.querySelector(".huecos");
-  if (!ayudas.contornos) {
+  if (!(recuperada?.contornos ?? ayudas.contornos)) {
     huecos.append(svg("rect", { width: imagen.width, height: imagen.height }));
     return;
   }
@@ -90,13 +96,12 @@ function dibujarCinta({ ancho, alto, filas, columnas }, sueltas) {
   }
 }
 
-function iniciarCronometro() {
+function iniciarCronometro(acumulado = 0) {
   const tiempo = document.querySelector("#tiempo");
   const boton = document.querySelector("#pausa");
   const dialogo = document.querySelector("#descanso");
   const superficie = document.querySelector("main");
   let inicio = performance.now();
-  let acumulado = 0;
   let aviso;
   let efectos = [];
 
@@ -166,12 +171,16 @@ function actualizarProgreso() {
   document.querySelector(".progreso").style.setProperty("--avance", (100 * cantidad / piezas.length) + "%");
   if (cantidad === piezas.length) {
     cronometro.finalizar();
+    document.querySelector("#guardar").disabled = true;
     mostrarGuia(false);
     tablero.querySelector(".marca-agua").setAttribute("display", "none");
     document.querySelector("#alternar-guia").disabled = true;
     tablero.querySelector(".huecos").setAttribute("display", "none");
     tablero.querySelector(".contornos").setAttribute("display", "none");
     document.querySelector("#felicitacion").textContent = "¡Felicitaciones!";
+    if (tieneGuardado && !guardado.eliminar(idPartida)) {
+      document.querySelector("#felicitacion").textContent += " No se pudo borrar el guardado.";
+    }
   }
 }
 
@@ -194,18 +203,132 @@ function encastrar(nodo) {
   celebrarEncastre(pieza.id);
 }
 
+function restaurarPiezas(partida) {
+  // Reutilizar los mismos SVG que en una partida nueva, sin simular arrastres.
+  const banda = document.querySelector(".piezas");
+  const nodos = new Map(Array.from(banda.children, nodo => [nodo.dataset.pieza, nodo]));
+  const fijas = document.querySelector(".contornos");
+  const libres = document.querySelector(".sueltas");
+  function ubicar(nodo, capa, posicion) {
+    const caja = nodo.viewBox.baseVal;
+    nodo.setAttribute("width", caja.width);
+    nodo.setAttribute("height", caja.height);
+    nodo.setAttribute("x", posicion.x);
+    nodo.setAttribute("y", posicion.y);
+    capa.append(nodo);
+  }
+  for (const id of partida.colocadas) {
+    const nodo = nodos.get(id);
+    ubicar(nodo, fijas, nodo.viewBox.baseVal);
+    colocadas.push(pendientes.get(id));
+    pendientes.delete(id);
+  }
+  for (const libre of partida.libres) ubicar(nodos.get(libre.id), libres, libre);
+  for (const id of partida.cinta) banda.append(nodos.get(id));
+}
+
+function estadoTablero() {
+  return {
+    colocadas: colocadas.map(pieza => pieza.id),
+    libres: Array.from(document.querySelectorAll(".sueltas > [data-pieza]"), nodo => ({
+      id: nodo.dataset.pieza, x: Number(nodo.getAttribute("x")), y: Number(nodo.getAttribute("y"))
+    })),
+    ...cinta.estado(),
+    contornos: recuperada?.contornos ?? ayudas.contornos,
+    guia: document.querySelector(".marca-agua").classList.contains("visible")
+  };
+}
+
+function prepararGuardado() {
+  const boton = document.querySelector("#guardar");
+  const etiqueta = boton.querySelector("span");
+  const salida = document.querySelector("#salida");
+  const error = salida.querySelector('[role="alert"]');
+  // Comparar el estado efectivo tras el redondeo del scroll en esta resolución.
+  // El reloj por sí solo no constituye un cambio de juego.
+  let referencia = JSON.stringify(estadoTablero());
+  let aviso;
+
+  function informar(texto, clase) {
+    clearTimeout(aviso);
+    etiqueta.textContent = texto;
+    etiqueta.className = clase;
+    aviso = setTimeout(() => {
+      etiqueta.textContent = "Guardar partida";
+      etiqueta.className = "";
+    }, clase === "exito" ? 1800 : 3500);
+  }
+
+  function ocupado() {
+    return !!document.querySelector(".moviendo, .arrastrando, .reserva, .encastrando [data-pieza], .sueltas [transform]");
+  }
+
+  function guardar() {
+    if (boton.disabled || ocupado()) {
+      if (!boton.disabled) informar("Esperá a que termine", "error");
+      return false;
+    }
+    cinta.detener();
+    const estado = estadoTablero();
+    const partida = {
+      version: 1, id: idPartida, imagen: seleccionada.id, piezas: puzzle.piezas.length,
+      semilla: puzzle.semilla, tiempoMs: cronometro.transcurrido(), ...estado
+    };
+    const resultado = guardado.guardar(partida, anterior => window.confirm(anterior === "invalida"
+      ? "El guardado anterior no se puede leer. ¿Querés reemplazarlo?"
+      : "Ya hay otra partida guardada. ¿Querés reemplazarla? Se perderá su avance."));
+    if (resultado !== "guardada") {
+      if (resultado === "error") {
+        if (salida.open) error.textContent = "No se pudo guardar la partida.";
+        else informar("No se pudo guardar", "error");
+      }
+      return false;
+    }
+    referencia = JSON.stringify(estado);
+    tieneGuardado = true;
+    informar("Partida guardada", "exito");
+    // Recargar vuelve al último guardado de esta partida, nunca al de otra.
+    try {
+      history.replaceState(null, "", "#continuar=" + idPartida);
+    } catch {
+      // Si se restringe el historial, sigue disponible Continuar desde el menú.
+    }
+    return true;
+  }
+
+  boton.addEventListener("click", guardar);
+  document.querySelector("#volver").addEventListener("click", () => {
+    if (boton.disabled) return volverAlMenu();
+    if (ocupado()) return informar("Esperá a que termine", "error");
+    cinta.detener();
+    if (JSON.stringify(estadoTablero()) === referencia &&
+        (!tieneGuardado || guardado.leer().partida?.id === idPartida)) return volverAlMenu();
+    error.textContent = "";
+    salida.showModal();
+  });
+  document.querySelector("#guardar-salir").addEventListener("click", () => {
+    if (guardar()) volverAlMenu();
+  });
+  document.querySelector("#descartar").addEventListener("click", volverAlMenu);
+  document.querySelector("#cancelar").addEventListener("click", () => salida.close());
+}
+
+let tieneGuardado = !!recuperada;
 const puzzle = PuzzleEngine.generar(DEMO.imagen, DEMO.filas, DEMO.columnas, DEMO.semilla);
 const { colocadas, sueltas } = distribuir(puzzle.piezas, DEMO.estado, DEMO.semilla);
 const pendientes = new Map(sueltas.map(p => [p.id, p]));
 dibujarTablero(puzzle, colocadas, sueltas);
-mostrarGuia(ayudas.guiaInicial);
+mostrarGuia(recuperada?.guia ?? ayudas.guiaInicial);
 document.querySelector("#alternar-guia").addEventListener("click", () => {
   mostrarGuia(!document.querySelector(".marca-agua").classList.contains("visible"));
 });
 prepararReferencia(puzzle);
 dibujarCinta(puzzle, sueltas);
+if (recuperada) restaurarPiezas(recuperada);
 
-const cinta = iniciarCinta(document.querySelector(".bandeja"), document.querySelector(".ventana"));
-const cronometro = iniciarCronometro();
+const cinta = iniciarCinta(document.querySelector(".bandeja"), document.querySelector(".ventana"), recuperada);
+const cronometro = iniciarCronometro(recuperada?.tiempoMs);
 actualizarProgreso();
 iniciarArrastre(document.querySelector("main"), cinta, puzzle, encastrar, cronometro.transcurrido);
+prepararGuardado();
+if (solicitud && !recuperada) volverAlMenu();
