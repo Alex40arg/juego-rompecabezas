@@ -1,4 +1,4 @@
-/* Version: v0.11 Alpha */
+/* Version: v0.13 Alpha */
 * { box-sizing: border-box; }
 
 body {
@@ -127,6 +127,15 @@ button svg { color: #c1d2e2; }
 .acciones button:enabled { cursor: pointer; border-color: #62d6c4; }
 .acciones button:enabled:hover { background: #405c70; }
 
+.acciones button:disabled {
+  background: #1d293a;
+  border-color: #43546a;
+  color: #acbbcd;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.acciones button:disabled svg { color: inherit; }
+
 .tablero {
   --opacidad-guia: 20%;
   user-select: none;
@@ -147,6 +156,7 @@ button svg { color: #c1d2e2; }
   transition: opacity 280ms ease;
 }
 .marca-agua.visible { opacity: var(--opacidad-guia); }
+.huecos.visible rect, .huecos:not(.visible) path { display: none; }
 .huecos rect {
   stroke-dasharray: none;
   stroke-width: 1px;

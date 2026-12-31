@@ -138,3 +138,10 @@
 - Modificados index.html, juego.html, js/maqueta.js, tests/guardado.test.js y log.md. Sin altas ni bajas de archivos funcionales.
 - Sintaxis correcta y 24/24 pruebas de Node. Verificados ambos extremos de 32 bits y el rechazo de valores fuera de rango. Las seis semillas nuevas del navegador pasaron además las pruebas de perfiles, márgenes y cobertura del motor.
 - Navegador integrado por HTTP local con reloj y puntero simulados. Nueve victorias con image_025, tres por dificultad (16, 36 y 64 piezas). En cada nivel se recuperó un guardado creado con v0.11.1 y dos nuevos con cortes y cintas diferentes. Se conservaron trazados, semilla, pieza colocada y orden restante. Pendientes mouse físico y apertura directa por file://.
+
+## v0.13 Alpha — 2026-12-31
+
+- Configuración permite ambas ayudas por defecto para partidas nuevas. Preferencias en localStorage con alternativa por URL. Contornos inicialmente visibles si se permiten y guía inicialmente oculta, con opacidad del 20 % al mostrarla. Botones independientes con estados deshabilitados. Se conservan el perímetro continuo y los bordes de las piezas colocadas.
+- El guardado v1 añade permisos y detecta cambios de visibilidad. Al continuar un guardado anterior se respeta su visibilidad y se permiten ambas ayudas. Motor, encastre, cinta y arrastre intactos.
+- Modificados index.html, juego.html, css/estilos.css, js/navegacion.js, js/maqueta.js, js/guardado.js, tests/guardado.test.js y log.md. Sin altas ni bajas funcionales.
+- Sintaxis correcta y 26/26 pruebas de Node. Navegador integrado por HTTP local en 16, 36 y 64 piezas. Nueve estados por dificultad con pausa, aviso de cambios cuando corresponde, guardado, recuperación con preferencias distintas y victoria simulada mediante llamadas a encastrar. Verificados además un guardado sin permisos y el retorno por URL, este último completado manualmente en el navegador tras un doble intento de salida del script de prueba. Pendientes file:// y mouse físico.

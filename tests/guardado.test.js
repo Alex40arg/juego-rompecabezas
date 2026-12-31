@@ -1,4 +1,4 @@
-// Version: v0.12 Alpha
+// Version: v0.13 Alpha
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
@@ -94,6 +94,38 @@ for (const cantidad of [16, 36, 64]) {
     assert.equal(datos.size, 2);
   });
 }
+
+test("Permisos y visibilidad — nueve estados válidos y siete incompatibles", () => {
+  const { guardado, datos } = entorno();
+  const anterior = ejemplo();
+  const valores = [false, true];
+  for (const permitirContornos of valores) for (const permitirGuia of valores) {
+    const permisos = { permitirContornos, permitirGuia };
+    for (const contornos of valores) for (const guia of valores) {
+      const partida = { ...anterior, permisos, contornos, guia };
+      if ((contornos && !permitirContornos) || (guia && !permitirGuia)) {
+        assert.equal(guardado.guardar(partida, sinConfirmacion), "error");
+        datos.set(clave, JSON.stringify(partida));
+        assert.equal(guardado.leer().estado, "invalida");
+        datos.delete(clave);
+      } else {
+        assert.equal(guardado.guardar(partida, sinConfirmacion), "guardada");
+        assert.deepEqual(guardado.leer().partida, partida);
+      }
+    }
+  }
+});
+
+test("Distinguir permisos incompletos de un guardado anterior sin permisos", () => {
+  const { datos, guardado } = entorno();
+  const anterior = ejemplo();
+  datos.set(clave, JSON.stringify(anterior));
+  assert.deepEqual(guardado.leer().partida, anterior);
+  for (const permisos of [null, {}, { permitirGuia: true }, { permitirContornos: 1, permitirGuia: true }]) {
+    assert.equal(guardado.guardar({ ...anterior, permisos }, sinConfirmacion), "error");
+    assert.deepEqual(guardado.leer().partida, anterior);
+  }
+});
 
 test("Actualizar la misma partida, confirmar otra idéntica y eliminar solo la propia", () => {
   const { guardado, datos } = entorno();

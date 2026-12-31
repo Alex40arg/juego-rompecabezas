@@ -1,4 +1,4 @@
-<!-- Version: v0.12 Alpha -->
+<!-- Version: v0.13 Alpha -->
 <!doctype html>
 <html lang="es">
 <head>
@@ -7,8 +7,8 @@
   <title>Rompecabezas</title>
   <link rel="stylesheet" href="css/pantallas.css?v=0.11.1">
   <script defer src="js/catalogo.js"></script>
-  <script defer src="js/guardado.js?v=0.11"></script>
-  <script defer src="js/navegacion.js?v=0.11.1"></script>
+  <script defer src="js/guardado.js?v=0.13"></script>
+  <script defer src="js/navegacion.js?v=0.13"></script>
 </head>
 <body>
   <main>
@@ -57,13 +57,13 @@
 
     <section hidden id="configuracion" aria-labelledby="opciones">
       <h1 id="opciones" tabindex="-1">Configuración</h1>
-      <label>Mostrar contornos de las piezas
-        <input type="checkbox" role="switch" id="contornos" checked>
+      <label>Permitir contornos de las piezas
+        <input type="checkbox" role="switch" id="permitirContornos" checked>
       </label>
-      <label>Mostrar marca de agua al iniciar la partida
-        <input type="checkbox" role="switch" id="guiaInicial">
+      <label>Permitir marca de agua
+        <input type="checkbox" role="switch" id="permitirGuia" checked>
       </label>
-      <p>Próximamente habrá opciones de encastre, tablero, sonidos y música.</p>
+      <p>Estos permisos se aplican a la próxima partida nueva.</p>
       <button data-ir="menu">Volver al menú</button>
     </section>
 

@@ -1,4 +1,4 @@
-// Version: v0.12 Alpha
+// Version: v0.13 Alpha
 const solicitud = new URLSearchParams(location.hash.slice(1)).get("continuar");
 const registrada = solicitud ? guardado.leer().partida : null;
 const recuperada = registrada?.id === solicitud ? registrada : null;
@@ -57,17 +57,30 @@ function dibujarTablero({ imagen, piezas }, colocadas, sueltas) {
   }
 
   const huecos = tablero.querySelector(".huecos");
-  if (!(recuperada?.contornos ?? ayudas.contornos)) {
-    huecos.append(svg("rect", { width: imagen.width, height: imagen.height }));
-    return;
-  }
+  huecos.append(svg("rect", { width: imagen.width, height: imagen.height }));
   const aristas = new Set(sueltas.flatMap(p => p.lados.map(lado => lado.arista)));
   for (const arista of aristas) huecos.append(svg("path", { d: PuzzleEngine.trazarArista(arista) }));
 }
 
-function mostrarGuia(visible) {
-  document.querySelector(".marca-agua").classList.toggle("visible", visible);
-  document.querySelector("#alternar-guia span").textContent = visible ? "Ocultar guía" : "Mostrar guía";
+function prepararAyuda(nombre, selector, etiqueta, permitida, inicial) {
+  const boton = document.querySelector("#alternar-" + nombre);
+  const capa = document.querySelector(selector);
+  function mostrar(visible) {
+    capa.classList.toggle("visible", visible);
+    boton.querySelector("span").textContent = (visible ? "Ocultar " : "Mostrar ") + etiqueta;
+  }
+  boton.disabled = !permitida;
+  mostrar(permitida && inicial);
+  boton.addEventListener("click", () => {
+    if (!boton.disabled && !document.querySelector("main.en-pausa")) {
+      mostrar(!capa.classList.contains("visible"));
+    }
+  });
+  return () => {
+    mostrar(false);
+    capa.setAttribute("display", "none");
+    boton.disabled = true;
+  };
 }
 
 function prepararReferencia({ imagen }) {
@@ -172,10 +185,8 @@ function actualizarProgreso() {
   if (cantidad === piezas.length) {
     cronometro.finalizar();
     document.querySelector("#guardar").disabled = true;
-    mostrarGuia(false);
-    tablero.querySelector(".marca-agua").setAttribute("display", "none");
-    document.querySelector("#alternar-guia").disabled = true;
-    tablero.querySelector(".huecos").setAttribute("display", "none");
+    retirarGuia();
+    retirarContornos();
     tablero.querySelector(".contornos").setAttribute("display", "none");
     document.querySelector("#felicitacion").textContent = "¡Felicitaciones!";
     if (tieneGuardado && !guardado.eliminar(idPartida)) {
@@ -234,7 +245,8 @@ function estadoTablero() {
       id: nodo.dataset.pieza, x: Number(nodo.getAttribute("x")), y: Number(nodo.getAttribute("y"))
     })),
     ...cinta.estado(),
-    contornos: recuperada?.contornos ?? ayudas.contornos,
+    permisos,
+    contornos: document.querySelector(".huecos").classList.contains("visible"),
     guia: document.querySelector(".marca-agua").classList.contains("visible")
   };
 }
@@ -318,10 +330,11 @@ const puzzle = PuzzleEngine.generar(DEMO.imagen, DEMO.filas, DEMO.columnas, DEMO
 const { colocadas, sueltas } = distribuir(puzzle.piezas, DEMO.estado, DEMO.semilla);
 const pendientes = new Map(sueltas.map(p => [p.id, p]));
 dibujarTablero(puzzle, colocadas, sueltas);
-mostrarGuia(recuperada?.guia ?? ayudas.guiaInicial);
-document.querySelector("#alternar-guia").addEventListener("click", () => {
-  mostrarGuia(!document.querySelector(".marca-agua").classList.contains("visible"));
-});
+// Al continuar, los permisos son propios de la partida, incluso si cambió el menú.
+const permisos = recuperada ? recuperada.permisos ?? { permitirContornos: true, permitirGuia: true } : ayudas;
+const retirarGuia = prepararAyuda("guia", ".marca-agua", "guía", permisos.permitirGuia, recuperada?.guia ?? false);
+const retirarContornos = prepararAyuda("contornos", ".huecos", "contornos",
+  permisos.permitirContornos, recuperada?.contornos ?? true);
 prepararReferencia(puzzle);
 dibujarCinta(puzzle, sueltas);
 if (recuperada) restaurarPiezas(recuperada);

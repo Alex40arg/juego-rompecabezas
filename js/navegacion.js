@@ -1,14 +1,14 @@
-// Version: v0.11.1 Alpha
+// Version: v0.13 Alpha
 const guardado = crearGuardado(catalogo);
 const { ayudas, volverAlMenu } = (() => {
   const menu = document.getElementById("menu");
   const clave = "rompecabezas.ayudas";
-  const preferencias = { contornos: true, guiaInicial: false };
+  const preferencias = { permitirContornos: true, permitirGuia: true };
   let pasarPorURL = location.protocol === "file:";
   const temporal = new URLSearchParams(location.search).get("ayudas");
   if (/^[01]{2}$/.test(temporal)) {
-    preferencias.contornos = temporal[0] === "1";
-    preferencias.guiaInicial = temporal[1] === "1";
+    preferencias.permitirContornos = temporal[0] === "1";
+    preferencias.permitirGuia = temporal[1] === "1";
     pasarPorURL = true;
   } else {
     try {
@@ -25,7 +25,7 @@ const { ayudas, volverAlMenu } = (() => {
   function navegar(pagina, valores = {}, fragmento = "") {
     const consulta = new URLSearchParams(valores);
     if (pasarPorURL) {
-      consulta.set("ayudas", Number(preferencias.contornos) + "" + Number(preferencias.guiaInicial));
+      consulta.set("ayudas", Number(preferencias.permitirContornos) + "" + Number(preferencias.permitirGuia));
     }
     location.replace(pagina + (consulta.size ? "?" + consulta : "") + fragmento);
   }

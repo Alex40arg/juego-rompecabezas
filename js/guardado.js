@@ -1,4 +1,4 @@
-// Version: v0.11 Alpha
+// Version: v0.13 Alpha
 function crearGuardado(catalogo, almacenamiento = () => localStorage) {
   const clave = "rompecabezas.partida";
 
@@ -13,6 +13,13 @@ function crearGuardado(catalogo, almacenamiento = () => localStorage) {
         !Array.isArray(p.colocadas) || !Array.isArray(p.libres) || !Array.isArray(p.cinta) ||
         p.colocadas.length === p.piezas ||
         p.colocadas.length + p.libres.length + p.cinta.length !== p.piezas) return false;
+
+    // Las partidas anteriores a v0.13 solo registraban la visibilidad.
+    if (p.permisos !== undefined) {
+      const { permitirContornos, permitirGuia } = p.permisos ?? {};
+      if (typeof permitirContornos !== "boolean" || typeof permitirGuia !== "boolean" ||
+          (p.contornos && !permitirContornos) || (p.guia && !permitirGuia)) return false;
+    }
 
     // Origen del SVG en unidades de imagen, incluido el margen transparente
     // del 26 % de la celda y el marco del tablero (unos 30 puntos por lado).
