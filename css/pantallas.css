@@ -1,4 +1,4 @@
-/* Version: v0.11.1 Alpha */
+/* Version: v0.14 Alpha */
 * { box-sizing: border-box; }
 
 body {
@@ -135,12 +135,12 @@ nav svg {
 nav button:enabled:not(.principal) svg, li::marker { color: #6ce3cf; }
 [data-ir="menu"] { margin: 1.25em auto 0; padding-inline: 1.25em; }
 [data-ir="menu"]::before { content: "←"; font-size: 1.25em; }
-#configuracion label {
+#configuracion label, .canal {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1em;
-  padding: 1em 0;
+  padding: .75em 0;
   border-bottom: 1px solid #475970;
   font-weight: 600;
   cursor: pointer;
@@ -148,7 +148,16 @@ nav button:enabled:not(.principal) svg, li::marker { color: #6ce3cf; }
 
 #configuracion h1 { margin-bottom: .5em; }
 #configuracion p { font-size: .9em; }
-#configuracion input {
+#configuracion .canal label { flex: 1; padding: 0; border: 0; }
+.canal { cursor: default; }
+.canal output { color: #77e5d1; width: 3em; text-align: right; font-variant-numeric: tabular-nums; }
+.canal input[type="range"] { width: 36%; margin: 0; accent-color: #62d6c4; cursor: pointer; }
+@media (max-width: 650px) {
+  .canal { flex-wrap: wrap; gap: .5em; }
+  #configuracion .canal label { flex-basis: 100%; }
+  .canal input[type="range"] { flex: 1; }
+}
+#configuracion input[type="checkbox"] {
   appearance: none;
   flex: none;
   font: inherit;
@@ -161,7 +170,7 @@ nav button:enabled:not(.principal) svg, li::marker { color: #6ce3cf; }
   cursor: pointer;
 }
 
-#configuracion input::before {
+#configuracion input[type="checkbox"]::before {
   content: "";
   display: block;
   width: 1.15em;

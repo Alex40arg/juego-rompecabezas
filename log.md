@@ -158,3 +158,11 @@
 - assets/audio/sfx/ — ui_click.mp3 −6,99 → −12,00, game_saved.mp3 −7,32 → −10,00 y piece_snap.mp3 −1,26 → −6,00.
 - assets/audio/stingers/ — game_start.mp3 −3,71 → −9,00 y game_complete.mp3 −2,02 → −6,00.
 - LAME a 320 kb/s en ui_click y game_complete, V0 en los otros tres. Verificados los cinco objetivos, duración y muestras por canal idénticas, 48 kHz y estéreo. SHA-256 de las siete músicas sin cambios. Código intacto. Pendiente escucha subjetiva.
+
+## v0.14 Alpha — 2027-01-01
+
+- Música continua en el menú y seis temas aleatorios por ciclo en partida, con fundidos, pausa y reanudación. Clic en botones habilitados, encastre y guardado confirmado. Inicio atenuando la música solo en partidas nuevas y victoria única con desvanecimiento musical.
+- Música y efectos activos al 30 % y 65 % respectivamente. Los stingers comparten el volumen de efectos. Preferencias independientes en rompecabezas.audio con alternativa por URL. Reintento tras interacción si se bloquea la reproducción y omisión de pistas faltantes.
+- Creado js/audio.js. Modificados index.html, juego.html, css/pantallas.css, js/navegacion.js, js/maqueta.js y log.md. Sin eliminaciones. SHA-256 de los 12 MP3 sin cambios.
+- Sintaxis correcta y 26/26 pruebas de Node. Navegador integrado por HTTP local con MP3 reales, bloqueo inicial simulado y avance al final de las pistas. Verificados navegación, niveles, ciclo, pausa, guardado fallido y exitoso, guardar y salir, persistencia, recuperación, victoria única en 16 piezas mediante encastres programáticos y guardado con todos los MP3 ausentes.
+- Configuración sin scroll en 1366 × 610, 1366 × 768, 1280 × 720, 1024 × 768, 1600 × 900 y 1920 × 1080. Pendientes escucha subjetiva, mouse físico y apertura directa por file://.

@@ -1,4 +1,4 @@
-// Version: v0.13 Alpha
+// Version: v0.14 Alpha
 const solicitud = new URLSearchParams(location.hash.slice(1)).get("continuar");
 const registrada = solicitud ? guardado.leer().partida : null;
 const recuperada = registrada?.id === solicitud ? registrada : null;
@@ -142,6 +142,7 @@ function iniciarCronometro(acumulado = 0) {
   boton.addEventListener("click", () => {
     if (inicio === null || superficie.matches(".moviendo") || cinta.enMovimiento()) return;
     detener();
+    sonido.pausar();
     cinta.detener();
     efectos = superficie.getAnimations({ subtree: true }).filter(a => a.playState === "running");
     for (const efecto of efectos) efecto.pause();
@@ -155,6 +156,7 @@ function iniciarCronometro(acumulado = 0) {
     for (const efecto of efectos) efecto.play();
     efectos = [];
     inicio = performance.now();
+    sonido.reanudar();
     mostrar();
     boton.focus({ preventScroll: true });
   }
@@ -184,6 +186,7 @@ function actualizarProgreso() {
   document.querySelector(".progreso").style.setProperty("--avance", (100 * cantidad / piezas.length) + "%");
   if (cantidad === piezas.length) {
     cronometro.finalizar();
+    sonido.completar();
     document.querySelector("#guardar").disabled = true;
     retirarGuia();
     retirarContornos();
@@ -196,7 +199,7 @@ function actualizarProgreso() {
 }
 
 function celebrarEncastre(id) {
-  // Punto de integración del futuro sonido de encastre.
+  sonido.encastre();
   const destello = svg("use", { href: "#" + id, class: "destello" });
   document.querySelector(".encastrando").append(destello);
   const efecto = destello.animate([{ opacity: 0 }, { opacity: 1, offset: .25 }, { opacity: 0 }],
@@ -299,6 +302,7 @@ function prepararGuardado() {
     referencia = JSON.stringify(estado);
     tieneGuardado = true;
     informar("Partida guardada", "exito");
+    sonido.guardado();
     // Recargar vuelve al último guardado de esta partida, nunca al de otra.
     try {
       history.replaceState(null, "", "#continuar=" + idPartida);
@@ -345,3 +349,4 @@ actualizarProgreso();
 iniciarArrastre(document.querySelector("main"), cinta, puzzle, encastrar, cronometro.transcurrido);
 prepararGuardado();
 if (solicitud && !recuperada) volverAlMenu();
+else sonido.partida(!recuperada);

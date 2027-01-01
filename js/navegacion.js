@@ -1,4 +1,4 @@
-// Version: v0.13 Alpha
+// Version: v0.14 Alpha
 const guardado = crearGuardado(catalogo);
 const { ayudas, volverAlMenu } = (() => {
   const menu = document.getElementById("menu");
@@ -27,7 +27,7 @@ const { ayudas, volverAlMenu } = (() => {
     if (pasarPorURL) {
       consulta.set("ayudas", Number(preferencias.permitirContornos) + "" + Number(preferencias.permitirGuia));
     }
-    location.replace(pagina + (consulta.size ? "?" + consulta : "") + fragmento);
+    sonido.salir(consulta, () => location.replace(pagina + (consulta.size ? "?" + consulta : "") + fragmento));
   }
 
   let origen;
@@ -43,6 +43,7 @@ const { ayudas, volverAlMenu } = (() => {
   }
 
   if (menu) {
+    sonido.menu();
     const continuar = document.getElementById("continuar");
     const aviso = document.getElementById("aviso-partida");
     function revisarGuardado() {

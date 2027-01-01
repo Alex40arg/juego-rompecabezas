@@ -1,14 +1,15 @@
-<!-- Version: v0.13 Alpha -->
+<!-- Version: v0.14 Alpha -->
 <!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rompecabezas</title>
-  <link rel="stylesheet" href="css/pantallas.css?v=0.11.1">
+  <link rel="stylesheet" href="css/pantallas.css?v=0.14">
   <script defer src="js/catalogo.js"></script>
   <script defer src="js/guardado.js?v=0.13"></script>
-  <script defer src="js/navegacion.js?v=0.13"></script>
+  <script defer src="js/audio.js?v=0.14"></script>
+  <script defer src="js/navegacion.js?v=0.14"></script>
 </head>
 <body>
   <main>
@@ -64,6 +65,16 @@
         <input type="checkbox" role="switch" id="permitirGuia" checked>
       </label>
       <p>Estos permisos se aplican a la próxima partida nueva.</p>
+      <div class="canal">
+        <label>Música <input type="checkbox" role="switch" id="musica" checked></label>
+        <input type="range" id="volumenMusica" aria-label="Volumen de música" min="0" max="100" value="30">
+        <output for="volumenMusica">30%</output>
+      </div>
+      <div class="canal">
+        <label>Efectos sonoros <input type="checkbox" role="switch" id="efectos" checked></label>
+        <input type="range" id="volumenEfectos" aria-label="Volumen de efectos sonoros" min="0" max="100" value="65">
+        <output for="volumenEfectos">65%</output>
+      </div>
       <button data-ir="menu">Volver al menú</button>
     </section>
 
