@@ -145,3 +145,16 @@
 - El guardado v1 añade permisos y detecta cambios de visibilidad. Al continuar un guardado anterior se respeta su visibilidad y se permiten ambas ayudas. Motor, encastre, cinta y arrastre intactos.
 - Modificados index.html, juego.html, css/estilos.css, js/navegacion.js, js/maqueta.js, js/guardado.js, tests/guardado.test.js y log.md. Sin altas ni bajas funcionales.
 - Sintaxis correcta y 26/26 pruebas de Node. Navegador integrado por HTTP local en 16, 36 y 64 piezas. Nueve estados por dificultad con pausa, aviso de cambios cuando corresponde, guardado, recuperación con preferencias distintas y victoria simulada mediante llamadas a encastrar. Verificados además un guardado sin permisos y el retorno por URL, este último completado manualmente en el navegador tras un doble intento de salida del script de prueba. Pendientes file:// y mouse físico.
+
+## v0.13 Alpha — Revisión 02 de música — 2027-01-01
+
+- Normalizados game_01.mp3 a game_06.mp3 y menu_01.mp3 en assets/audio/music/ mediante ganancia constante y LAME V0. Sin compresión dinámica, limitación ni ecualización. Se redujo la ganancia prevista de game_01 y game_04 para respetar el pico máximo.
+- FFmpeg EBU R128 antes y después. Las siete pistas quedaron entre −18,55 y −18,00 LUFS, con pico máximo de −1,72 dBTP. Se conservaron las muestras por canal, 48 kHz, estéreo y LRA medido con loudnorm. Copias originales verificadas por SHA-256 en la carpeta hermana Rompecabezas - musica original 2027-01-01.
+- Solo cambiaron estos MP3 y log.md. Código, sfx y stingers intactos. Pendiente escucha subjetiva.
+
+## v0.13 Alpha — Revisión 03 de efectos — 2027-01-01
+
+- FFmpeg, ganancia constante desde cada original sin compresión dinámica, limitador ni ecualización. Picos verdaderos antes y después en dBTP según loudnorm (input_tp) sobre los MP3 decodificados.
+- assets/audio/sfx/ — ui_click.mp3 −6,99 → −12,00, game_saved.mp3 −7,32 → −10,00 y piece_snap.mp3 −1,26 → −6,00.
+- assets/audio/stingers/ — game_start.mp3 −3,71 → −9,00 y game_complete.mp3 −2,02 → −6,00.
+- LAME a 320 kb/s en ui_click y game_complete, V0 en los otros tres. Verificados los cinco objetivos, duración y muestras por canal idénticas, 48 kHz y estéreo. SHA-256 de las siete músicas sin cambios. Código intacto. Pendiente escucha subjetiva.
