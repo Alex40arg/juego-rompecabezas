@@ -166,3 +166,9 @@
 - Creado js/audio.js. Modificados index.html, juego.html, css/pantallas.css, js/navegacion.js, js/maqueta.js y log.md. Sin eliminaciones. SHA-256 de los 12 MP3 sin cambios.
 - Sintaxis correcta y 26/26 pruebas de Node. Navegador integrado por HTTP local con MP3 reales, bloqueo inicial simulado y avance al final de las pistas. Verificados navegación, niveles, ciclo, pausa, guardado fallido y exitoso, guardar y salir, persistencia, recuperación, victoria única en 16 piezas mediante encastres programáticos y guardado con todos los MP3 ausentes.
 - Configuración sin scroll en 1366 × 610, 1366 × 768, 1280 × 720, 1024 × 768, 1600 × 900 y 1920 × 1080. Pendientes escucha subjetiva, mouse físico y apertura directa por file://.
+
+## v0.14.1 Alpha — 2027-01-01
+
+- Fácil, Normal y Difícil reproducen ui_click solo al recibir el clic del radio habilitado. Se ignora el clic original de la etiqueta para evitar duplicados. Precarga explícita de los tres efectos y dos stingers al abrir cada documento. Se evita reposicionar el audio si ya está al inicio.
+- Modificados js/audio.js, index.html, juego.html y log.md. Sin altas ni bajas. Conservada la edición local de ui_click.mp3 mediante comprobación SHA-256. Músicas, volúmenes y mecánicas intactos.
+- Sintaxis correcta y 26/26 pruebas de Node. Navegador integrado por HTTP local con los cinco audios precargados en menú y partida de 36 piezas. Nueve clics programáticos sobre radios, etiquetas y textos produjeron una reproducción cada uno. Silencio con radio deshabilitado o efectos apagados. Entre 1 y 3 ms desde play() hasta playing en los selectores. Pendiente valorar la latencia audible en el equipo físico.

@@ -1,4 +1,4 @@
-// Version: v0.14 Alpha
+// Version: v0.14.1 Alpha
 const sonido = (() => {
   const clave = "rompecabezas.audio";
   const opciones = { musica: true, volumenMusica: 30, efectos: true, volumenEfectos: 65 };
@@ -22,6 +22,10 @@ const sonido = (() => {
   const inicio = new Audio("assets/audio/stingers/game_start.mp3");
   const victoria = new Audio("assets/audio/stingers/game_complete.mp3");
   const efectos = [clic, pieza, guardado, inicio, victoria];
+  for (const audio of efectos) {
+    audio.preload = "auto";
+    audio.load();
+  }
   const bloqueados = new Set();
   let pausa = false;
   let terminada = false;
@@ -53,12 +57,14 @@ const sonido = (() => {
   document.addEventListener("keydown", desbloquear, true);
   document.addEventListener("click", evento => {
     desbloquear();
-    if (evento.target.closest("button:enabled")) efecto(clic);
+    // La etiqueta ya genera un clic en su radio. Contar solo el del control.
+    if (evento.target.closest("button:enabled") ||
+        evento.target.matches('input[type="radio"][name="piezas"]:enabled')) efecto(clic);
   }, true);
 
   function efecto(audio) {
     if (!puedeSonar(audio) || audio.error) return;
-    audio.currentTime = 0;
+    if (audio.currentTime > 0) audio.currentTime = 0;
     reproducir(audio);
   }
 
